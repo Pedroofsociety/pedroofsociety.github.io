@@ -1,0 +1,464 @@
+/* ==========================================================================
+   PEDRO — motion.css
+   Entradas, revelações, microinterações e acessibilidade de movimento.
+   ========================================================================== */
+
+/* ==========================================================================
+   Entrada da página (somente quando o JS está ativo)
+   ========================================================================== */
+
+.js .menubar {
+  opacity: 0;
+  transform: translate3d(0, -16px, 0);
+}
+
+.js.is-loaded .menubar {
+  animation: menuBarIn 1s var(--ease-out) 120ms both;
+}
+
+.js .player {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.96);
+}
+
+.js.is-loaded .player {
+  animation: playerIn 1s var(--ease-out) 700ms both;
+}
+
+.js .hero__meta {
+  opacity: 0;
+}
+
+.js.is-loaded .hero__meta {
+  animation: fadeUp 0.9s var(--ease-out) 220ms both;
+}
+
+.js .hero__disc .vinyl {
+  opacity: 0;
+}
+
+.js.is-loaded .hero__disc .vinyl {
+  animation: discIn 1.5s var(--ease-out) 260ms both;
+}
+
+.js .hero__disc .hero__halo {
+  opacity: 0;
+}
+
+.js.is-loaded .hero__disc .hero__halo {
+  animation: haloIn 1.9s var(--ease-out) 120ms both;
+}
+
+.js .hero__disc .hero__sticker {
+  opacity: 0;
+}
+
+.js.is-loaded .hero__disc .hero__sticker {
+  animation: stickerIn 0.95s var(--ease-out) 1120ms both;
+}
+
+.js .letter__reveal {
+  opacity: 0;
+  filter: blur(16px);
+  transform: translate3d(0, 112%, 0) rotate(5deg) scale(0.97);
+}
+
+.js.is-loaded .letter__reveal {
+  animation: letterRise 1.35s var(--ease-out) both;
+  animation-delay: calc(260ms + var(--i, 0) * 78ms);
+}
+
+.js .hero__tagline {
+  opacity: 0;
+}
+
+.js.is-loaded .hero__tagline {
+  animation: fadeUp 1.05s var(--ease-out) 760ms both;
+}
+
+.js .hero__bottom {
+  opacity: 0;
+}
+
+.js.is-loaded .hero__bottom {
+  animation: fadeUp 1.05s var(--ease-out) 960ms both;
+}
+
+/* ==========================================================================
+   Revelação ao rolar
+   ========================================================================== */
+
+.js [data-reveal] {
+  opacity: 0;
+  --reveal-y: 28px;
+  filter: blur(7px);
+  transform: translate3d(0, var(--reveal-y), 0);
+  transition:
+    opacity 0.9s var(--ease-out) var(--delay, 0ms),
+    transform 1s var(--ease-out) var(--delay, 0ms),
+    filter 0.9s var(--ease-out) var(--delay, 0ms),
+    border-color 0.4s ease,
+    box-shadow 0.5s ease;
+}
+
+.js [data-reveal]:not(.is-visible) {
+  pointer-events: none;
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  --reveal-y: 0px;
+  filter: blur(0);
+}
+
+/* Cartões com inclinação 3D: compõe revelação + tilt */
+
+.js .card.tilt[data-reveal] {
+  transform:
+    perspective(1100px)
+    translate3d(0, var(--reveal-y, 28px), 0)
+    rotateX(var(--tilt-rx, 0deg))
+    rotateY(var(--tilt-ry, 0deg));
+  will-change: transform;
+}
+
+.js .card.tilt.is-tilting {
+  transition:
+    opacity 0.45s ease,
+    filter 0.45s ease,
+    border-color 0.35s ease,
+    box-shadow 0.45s ease;
+}
+
+.js .card.tilt.is-visible {
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Microinterações
+   ========================================================================== */
+
+.menubar,
+.player,
+.card,
+.window,
+.track-card__cover,
+.player__play,
+.btn-pill,
+.hero__index,
+.footer__up,
+.player__mute,
+.menu-dialog__close,
+.hero__sticker {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero__sticker {
+  will-change: transform;
+}
+
+.hero__scroll:hover .hero__mouse {
+  border-color: rgba(255, 255, 255, 0.46);
+  transition: border-color 0.35s ease;
+}
+
+.tabs__tab[aria-selected="true"] .tabs__star {
+  animation: starTwinkle 3.2s ease-in-out infinite;
+}
+
+.pets:hover .pets__hint svg {
+  animation: hintBeat 1.6s var(--ease-soft) infinite;
+}
+
+.menu-dialog__nav a:active {
+  background: rgba(255, 255, 255, 0.085);
+}
+
+.code.is-entering {
+  animation: codeIn 0.42s var(--ease-out) both;
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+@keyframes menuBarIn {
+  from { opacity: 0; transform: translate3d(0, -16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes playerIn {
+  from { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.96); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translate3d(0, 17px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes letterRise {
+  0% {
+    opacity: 0;
+    filter: blur(16px);
+    transform: translate3d(0, 112%, 0) rotate(5deg) scale(0.97);
+  }
+  58% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes discIn {
+  from { opacity: 0; filter: blur(10px); transform: scale(0.8) rotate(-20deg); }
+  to { opacity: 1; filter: blur(0); transform: scale(1) rotate(0deg); }
+}
+
+@keyframes haloIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes stickerIn {
+  from { opacity: 0; transform: translate(-50%, -36%) rotate(3deg) scale(0.9); }
+  to { opacity: 1; transform: translate(-50%, -50%) rotate(-5deg) scale(1); }
+}
+
+@keyframes vinylSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sealSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes eqBounce {
+  0% { transform: scaleY(0.28); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes scrollWheel {
+  0% { opacity: 0; transform: translateY(0); }
+  22% { opacity: 1; }
+  62% { opacity: 1; transform: translateY(8px); }
+  100% { opacity: 0; transform: translateY(11px); }
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.42; transform: scale(0.78); }
+}
+
+@keyframes ringPulse {
+  0% { opacity: 0.5; transform: scale(0.96); }
+  70% { opacity: 0; transform: scale(1.24); }
+  100% { opacity: 0; transform: scale(1.24); }
+}
+
+@keyframes loopTurn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes promptPulse {
+  0% { opacity: 0.55; transform: scale(1); }
+  80%, 100% { opacity: 0; transform: scale(1.85); }
+}
+
+@keyframes promptIn {
+  from { opacity: 0; transform: translate(-50%, -12px) scale(0.94); }
+}
+
+@keyframes menuIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); }
+}
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.55; transform: scale(0.85) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(18deg); }
+}
+
+@keyframes hintBeat {
+  0%, 100% { transform: scale(1); }
+  35% { transform: scale(1.24); }
+  60% { transform: scale(0.96); }
+}
+
+@keyframes tailWagCat {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(16deg); }
+  70% { transform: rotate(-9deg); }
+}
+
+@keyframes tailWagDog {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(-18deg); }
+  70% { transform: rotate(10deg); }
+}
+
+@keyframes petNod {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-5px); }
+}
+
+@keyframes petBlink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  94.5% { transform: scaleY(0.08); }
+}
+
+@keyframes heartFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 8px, 0) scale(0.45) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% + var(--dx, 0px)), -94px, 0) scale(var(--k, 1)) rotate(var(--r, 0deg));
+  }
+}
+
+@keyframes codeIn {
+  from { opacity: 0; filter: blur(3px); transform: translate3d(0, 7px, 0); }
+  to { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); }
+}
+
+/* ==========================================================================
+   Movimento reduzido
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .menubar,
+  .js .player,
+  .js .hero__meta,
+  .js .hero__tagline,
+  .js .hero__bottom,
+  .js .hero__disc .vinyl,
+  .js .hero__disc .hero__halo,
+  .js .letter__reveal,
+  .js [data-reveal],
+  .js .card.tilt[data-reveal] {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .js .hero__disc .hero__sticker {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: translate(-50%, -50%) rotate(-5deg) !important;
+  }
+
+  .js [data-reveal]:not(.is-visible) {
+    pointer-events: auto;
+  }
+
+  .vinyl__spin,
+  .seal__ring,
+  .ambient__orb,
+  .ambient__beam,
+  .hero__mouse i,
+  .eq i,
+  .eye,
+  .pets__tail,
+  .pet,
+  .player__play-ring,
+  .player__loop svg,
+  .player__dot,
+  .track-card__status i,
+  .tabs__star,
+  .pets__hint svg {
+    animation: none !important;
+  }
+
+  .hero__mouse i {
+    opacity: 1;
+    transform: none;
+  }
+
+  .eq i {
+    transform: scaleY(0.62);
+  }
+
+  .pointer-glow {
+    display: none !important;
+  }
+
+  .heart {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Impressão
+   ========================================================================== */
+
+@media print {
+  .menubar-wrap,
+  .player,
+  .listen-prompt,
+  .scroll-progress,
+  .ambient,
+  .pointer-glow,
+  .grain,
+  .hero__disc,
+  .menu-dialog,
+  .skip-link {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .js [data-reveal],
+  .js .letter__reveal,
+  .js .hero__meta,
+  .js .hero__tagline,
+  .js .hero__bottom {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .letter__inner,
+  .section-title em,
+  .about-hello em,
+  .anime__name,
+  .card__title em,
+  .about-sign,
+  .seal__p {
+    background: none !important;
+    color: #111111 !important;
+    -webkit-text-fill-color: #111111 !important;
+  }
+}

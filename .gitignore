@@ -1,0 +1,10 @@
+﻿# Sistema / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Dependencias e logs (o site nao usa, mas evita sujeira futura)
+node_modules/
+npm-debug.log*

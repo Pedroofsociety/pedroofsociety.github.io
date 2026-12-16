@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070809">
+  <title>Pedro — arquivo pessoal</title>
+  <meta name="description" content="Oi, meu nome é Pedro. Gosto de programar, criar minhas próprias coisas, de cachorros, gatos e de Cyberpunk: Edgerunners. Entre e deixe Poster Boy tocando.">
+  <meta property="og:title" content="Pedro — arquivo pessoal">
+  <meta property="og:description" content="Código, bichos, anime e algum ruído de fundo.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <script>
+    document.documentElement.classList.add('js');
+    window.setTimeout(function () {
+      if (!window.PEDRO || !window.PEDRO.ready) document.documentElement.classList.remove('js');
+    }, 4000);
+  </script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/waveform.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/interactions.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#sobre">Pular para o conteúdo</a>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__orb ambient__orb--one"></div>
+    <div class="ambient__orb ambient__orb--two"></div>
+    <div class="ambient__orb ambient__orb--three"></div>
+    <div class="ambient__beam"></div>
+  </div>
+  <div class="pointer-glow" id="pointer-glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="menubar-wrap">
+    <nav class="menubar glass" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Pedro — início">
+        <span class="brand__mark" aria-hidden="true">P</span>
+        <span class="brand__name">Pedro</span>
+      </a>
+
+      <div class="menubar__links" id="menubar-links">
+        <span class="menubar__indicator" id="nav-indicator" aria-hidden="true"></span>
+        <a href="#sobre" data-nav="sobre">Sobre</a>
+        <a href="#gostos" data-nav="gostos">Gostos</a>
+        <a href="#trilha" data-nav="trilha">Trilha</a>
+      </div>
+
+      <div class="menubar__right">
+        <span class="menubar__clock" aria-label="Hora local">
+          <span class="menubar__clock-dot" aria-hidden="true"></span>
+          <time id="local-clock">--:--</time>
+        </span>
+        <button class="menubar__menu" id="menu-open" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__disc" aria-hidden="true">
+        <div class="hero__halo"></div>
+        <div class="vinyl">
+          <div class="vinyl__spin">
+            <div class="vinyl__grooves"></div>
+            <div class="vinyl__sheen"></div>
+            <div class="vinyl__label">
+              <span class="vinyl__label-top">arquivo pessoal</span>
+              <span class="vinyl__label-mark">P</span>
+              <span class="vinyl__label-bottom">poster boy · lado A</span>
+            </div>
+            <span class="vinyl__hole"></span>
+          </div>
+        </div>
+        <div class="hero__sticker glass">
+          <span class="hero__sticker-dot"></span>
+          <span class="hero__sticker-text">lado A — <b>Poster Boy</b></span>
+          <span class="eq eq--hero" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__meta">
+          <span class="hero__meta-item"><i aria-hidden="true"></i>Arquivo pessoal — vol. 01</span>
+          <span class="hero__meta-item hero__meta-item--right">Código · bichos · anime</span>
+        </div>
+
+        <div class="hero__center">
+          <h1 class="hero__title" id="hero-title" aria-label="Pedro">
+            <span class="letter" style="--i:0" aria-hidden="true"><span class="letter__reveal"><span class="letter__inner">P</span></span></span>
+            <span class="letter" style="--i:1" aria-hidden="true"><span class="letter__reveal"><span class="letter__inner">E</span></span></span>
+            <span class="letter" style="--i:2" aria-hidden="true"><span class="letter__reveal"><span class="letter__inner">D</span></span></span>
+            <span class="letter" style="--i:3" aria-hidden="true"><span class="letter__reveal"><span class="letter__inner">R</span></span></span>
+            <span class="letter" style="--i:4" aria-hidden="true"><span class="letter__reveal"><span class="letter__inner">O</span></span></span>
+          </h1>
+          <p class="hero__tagline">
+            <span class="hero__tagline-rule" aria-hidden="true"></span>
+            <span>entre código, bichos e <em>algum ruído de fundo</em>.</span>
+            <span class="hero__tagline-rule" aria-hidden="true"></span>
+          </p>
+        </div>
+
+        <div class="hero__bottom">
+          <a class="hero__scroll" href="#sobre">
+            <span class="hero__mouse" aria-hidden="true"><i></i></span>
+            <span>role para me conhecer</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
+          </a>
+          <a class="hero__index" href="#sobre">
+            <span class="hero__index-num">01</span>
+            <span class="hero__index-label">Sobre mim</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SOBRE ============================== -->
+    <section class="section about" id="sobre" aria-labelledby="sobre-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head__main">
+            <span class="eyebrow" data-reveal><span class="eyebrow__num">01</span>Sobre mim</span>
+            <h2 class="section-title" id="sobre-title" data-reveal style="--delay:80ms">Sem roteiro, <em>sem formalidade.</em></h2>
+          </div>
+          <p class="section-lead" data-reveal style="--delay:160ms">Só algumas linhas sobre quem está do outro lado da tela.</p>
+        </header>
+
+        <div class="window glass about-window" data-reveal style="--delay:80ms">
+          <div class="window__bar">
+            <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window__title">sobre-mim.txt</span>
+            <span class="window__meta">somente leitura</span>
+          </div>
+
+          <div class="about-grid">
+            <aside class="about-aside" aria-hidden="true">
+              <div class="seal">
+                <svg class="seal__ring" viewBox="0 0 160 160">
+                  <defs>
+                    <path id="seal-path" d="M80,80 m-59,0 a59,59 0 1,1 118,0 a59,59 0 1,1 -118,0"/>
+                  </defs>
+                  <text>
+                    <textPath href="#seal-path" startOffset="0">PEDRO · ARQUIVO PESSOAL · VOL. 01 · PEDRO · ARQUIVO PESSOAL · VOL. 01 · </textPath>
+                  </text>
+                </svg>
+                <span class="seal__p">P</span>
+              </div>
+              <span class="about-aside__caption">à esquerda,<br>o autor.</span>
+            </aside>
+
+            <div class="about-copy">
+              <p class="about-lead" data-reveal style="--delay:140ms"><span class="about-hello">Oi, meu nome é <em>Pedro.</em></span> Gosto de programar e desenvolver minhas próprias coisas. Sei trabalhar com Python e C++, mas minha principal linguagem é <strong class="hl">Luau</strong>.</p>
+              <p data-reveal style="--delay:220ms">Gosto muito de animais, principalmente <span class="hl-soft">cachorros e gatos</span>. Também adoro animes, e meu favorito é <em class="serif-em">Cyberpunk: Edgerunners</em>.</p>
+              <p data-reveal style="--delay:300ms">Tenho meus próprios gostos, interesses e uma personalidade um pouco aleatória. Gosto de explorar ideias, criar projetos e experimentar coisas diferentes.</p>
+              <div class="about-foot" data-reveal style="--delay:360ms">
+                <span class="about-sign">Pedro</span>
+                <span class="about-foot-note">provavelmente pensando em algum projeto</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== GOSTOS ============================== -->
+    <section class="section tastes" id="gostos" aria-labelledby="gostos-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head__main">
+            <span class="eyebrow" data-reveal><span class="eyebrow__num">02</span>Coordenadas</span>
+            <h2 class="section-title" id="gostos-title" data-reveal style="--delay:80ms">Algumas coisas que <em>me definem.</em></h2>
+          </div>
+          <p class="section-lead" data-reveal style="--delay:160ms">Linguagens, bichos e o favorito declarado — sem ordem de importância.</p>
+        </header>
+
+        <div class="bento">
+          <!-- Linguagens -->
+          <article class="glass card tilt lang-card" data-reveal style="--delay:80ms; --tilt: 2.2">
+            <header class="card__head">
+              <div>
+                <span class="eyebrow eyebrow--plain">Linguagens</span>
+                <h3 class="card__title">Python, C++ e <em>Luau</em>.</h3>
+              </div>
+              <span class="card__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8.5 7 4 12l4.5 5M15.5 7 20 12l-4.5 5M13.5 5l-3 14"/></svg>
+              </span>
+            </header>
+
+            <div class="tabs" id="lang-tabs" role="tablist" aria-label="Linguagens de programação">
+              <span class="tabs__thumb" id="tabs-thumb" aria-hidden="true"></span>
+              <button class="tabs__tab" id="tab-python" type="button" role="tab" aria-selected="false" aria-controls="panel-python" tabindex="-1" data-lang="python" data-file="ideias.py">Python</button>
+              <button class="tabs__tab" id="tab-cpp" type="button" role="tab" aria-selected="false" aria-controls="panel-cpp" tabindex="-1" data-lang="cpp" data-file="ideias.cpp">C++</button>
+              <button class="tabs__tab" id="tab-luau" type="button" role="tab" aria-selected="true" aria-controls="panel-luau" tabindex="0" data-lang="luau" data-file="ideias.luau" data-primary="true">Luau <span class="tabs__star" aria-hidden="true">✦</span></button>
+            </div>
+
+            <div class="editor">
+              <div class="editor__bar">
+                <span class="editor__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="editor__file" id="editor-file">ideias.luau</span>
+                <span class="editor__badge" id="editor-badge">principal</span>
+              </div>
+              <div class="editor__body">
+                <pre class="code" id="panel-python" role="tabpanel" aria-labelledby="tab-python" tabindex="0" hidden><code><span class="line"><span class="tok-com"># quando o problema pede calma</span></span><span class="line">ideias = []</span><span class="line">&nbsp;</span><span class="line"><span class="tok-kw">for</span> _ <span class="tok-kw">in</span> <span class="tok-fn">range</span>(curiosidade):</span><span class="line">    ideias.<span class="tok-fn">append</span>(<span class="tok-fn">experimentar</span>())</span><span class="line">&nbsp;</span><span class="line"><span class="tok-fn">print</span>(<span class="tok-str">"e se..."</span>)</span></code></pre>
+                <pre class="code" id="panel-cpp" role="tabpanel" aria-labelledby="tab-cpp" tabindex="0" hidden><code><span class="line"><span class="tok-com">// quando cada detalhe importa</span></span><span class="line"><span class="tok-kw">#include</span> <span class="tok-str">&lt;vector&gt;</span></span><span class="line"><span class="tok-kw">#include</span> <span class="tok-str">&lt;string&gt;</span></span><span class="line">&nbsp;</span><span class="line">std::vector&lt;std::string&gt; ideias;</span><span class="line">ideias.<span class="tok-fn">push_back</span>(<span class="tok-fn">experimentar</span>());</span><span class="line"><span class="tok-kw">return</span> ideias;</span></code></pre>
+                <pre class="code" id="panel-luau" role="tabpanel" aria-labelledby="tab-luau" tabindex="0"><code><span class="line"><span class="tok-com">-- onde a maioria das ideias acontece</span></span><span class="line"><span class="tok-kw">local</span> ideias = {}</span><span class="line">&nbsp;</span><span class="line"><span class="tok-kw">while</span> curioso <span class="tok-kw">do</span></span><span class="line">  <span class="tok-kw">local</span> nova = <span class="tok-fn">experimentar</span>()</span><span class="line">  table.<span class="tok-fn">insert</span>(ideias, nova)</span><span class="line"><span class="tok-kw">end</span></span></code></pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bichos -->
+          <article class="glass card tilt pets-card" data-reveal style="--delay:160ms; --tilt: 2.2">
+            <header class="card__head">
+              <div>
+                <span class="eyebrow eyebrow--plain">Companhia</span>
+                <h3 class="card__title">Cachorros &amp; <em>gatos</em>.</h3>
+              </div>
+            </header>
+            <p class="pets-card__lead">Meus favoritos de quatro patas. Os dois aí embaixo estão de olho em você.</p>
+
+            <button class="pets" id="pets" type="button" aria-label="Fazer carinho no cachorro e no gato">
+              <span class="pets__glow" aria-hidden="true"></span>
+              <svg class="pets__scene" viewBox="0 0 340 214" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pet-fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffffff" stop-opacity="0.085"/>
+                    <stop offset="1" stop-color="#ffffff" stop-opacity="0.015"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="170" cy="199" rx="146" ry="9" fill="#ffffff" fill-opacity="0.035"/>
+
+                <!-- Gato -->
+                <g class="pet pet--cat">
+                  <path class="pets__tail pets__tail--cat" d="M134 177 C156 184 169 171 162 155 C157 144 145 147 149 159" fill="none"/>
+                  <path d="M72 103 C60 122 49 148 54 169 C59 184 76 191 96 191 C116 191 133 184 138 169 C143 148 132 122 118 103" fill="url(#pet-fill)"/>
+                  <path d="M84 130 C83 147 82 165 84 183 M106 130 C107 147 108 165 106 183" fill="none"/>
+                  <path d="M76 188 C77 182 88 182 90 188 M100 188 C102 182 113 182 114 188" fill="none"/>
+                  <path d="M64 59 C62 48 60 35 59 23 C72 29 82 38 89 46 M126 59 C128 48 130 35 131 23 C118 29 108 38 101 46" fill="url(#pet-fill)"/>
+                  <path d="M67 46 C66 40 65 34 64 30 C71 33 77 38 81 43 M123 46 C124 40 125 34 126 30 C119 33 113 38 109 43" fill="none" opacity="0.5"/>
+                  <ellipse cx="95" cy="74" rx="37" ry="32" fill="url(#pet-fill)"/>
+                  <path d="M72 100 C83 108 107 108 118 100" fill="none" opacity="0.7"/>
+                  <circle cx="95" cy="108" r="3.2" fill="url(#pet-fill)"/>
+                  <path d="M95 48 L95 55 M88 49 L89 54 M102 49 L101 54" fill="none" opacity="0.4"/>
+                  <g class="eye eye--cat">
+                    <ellipse cx="81" cy="74" rx="6.2" ry="7.2" fill="#ffffff" fill-opacity="0.07"/>
+                    <ellipse class="pupil" cx="81" cy="74" rx="2.3" ry="5.2" fill="#eef0f3" stroke="none"/>
+                  </g>
+                  <g class="eye eye--cat eye--delay">
+                    <ellipse cx="109" cy="74" rx="6.2" ry="7.2" fill="#ffffff" fill-opacity="0.07"/>
+                    <ellipse class="pupil" cx="109" cy="74" rx="2.3" ry="5.2" fill="#eef0f3" stroke="none"/>
+                  </g>
+                  <path d="M91.5 86 Q95 84 98.5 86 L95 90 Z" fill="#eef0f3" stroke="none" opacity="0.9"/>
+                  <path d="M95 90 C95 95 89 96 87 93 M95 90 C95 95 101 96 103 93" fill="none" stroke-width="1.7"/>
+                  <path d="M59 80 L38 76 M59 87 L39 90 M131 80 L152 76 M131 87 L151 90" fill="none" stroke-width="1.4" opacity="0.45"/>
+                </g>
+
+                <!-- Cachorro -->
+                <g class="pet pet--dog">
+                  <path class="pets__tail pets__tail--dog" d="M190 175 C171 177 159 164 163 150 C166 139 178 142 176 153" fill="none"/>
+                  <path d="M212 124 C198 142 190 166 197 182 C204 196 278 196 286 182 C294 166 286 142 272 124" fill="url(#pet-fill)"/>
+                  <path d="M226 148 C224 162 224 176 226 189 M262 148 C264 162 264 176 262 189" fill="none"/>
+                  <path d="M218 191 C220 185 231 185 233 191 M255 191 C257 185 268 185 270 191" fill="none"/>
+                  <path d="M210 62 C190 58 178 82 184 108 C188 122 200 124 206 112 C210 102 214 88 218 72 Z" fill="url(#pet-fill)"/>
+                  <path d="M278 62 C298 58 310 82 304 108 C300 122 288 124 282 112 C278 102 274 88 270 72 Z" fill="url(#pet-fill)"/>
+                  <ellipse cx="244" cy="86" rx="38" ry="35" fill="url(#pet-fill)"/>
+                  <ellipse cx="261" cy="82" rx="16" ry="15" fill="#ffffff" fill-opacity="0.055" stroke="none"/>
+                  <path d="M221 70 Q228 66 235 69 M253 69 Q260 66 267 70" fill="none" opacity="0.55" stroke-width="1.7"/>
+                  <g class="eye eye--dog">
+                    <ellipse cx="228" cy="82" rx="5.7" ry="6.5" fill="#ffffff" fill-opacity="0.07"/>
+                    <circle class="pupil" cx="228" cy="82" r="3.1" fill="#eef0f3" stroke="none"/>
+                  </g>
+                  <g class="eye eye--dog eye--delay">
+                    <ellipse cx="260" cy="82" rx="5.7" ry="6.5" fill="#ffffff" fill-opacity="0.07"/>
+                    <circle class="pupil" cx="260" cy="82" r="3.1" fill="#eef0f3" stroke="none"/>
+                  </g>
+                  <ellipse cx="244" cy="104" rx="17" ry="13" fill="#ffffff" fill-opacity="0.045"/>
+                  <ellipse cx="244" cy="98" rx="6.2" ry="4.4" fill="#eef0f3" stroke="none"/>
+                  <path d="M244 102 C244 111 235 112 233 106 M244 102 C244 111 253 112 255 106" fill="none" stroke-width="1.8"/>
+                </g>
+              </svg>
+              <span class="pets__hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 20.5s-7-4.4-9.3-8.3C.8 9 2.5 5.4 6 5.4c2 0 3.5 1.2 4.2 2.4.7-1.2 2.2-2.4 4.2-2.4 3.5 0 5.2 3.6 3.3 6.8C19 16.1 12 20.5 12 20.5Z"/></svg>
+                toque para fazer carinho
+              </span>
+              <span class="pets__hearts" id="pets-hearts" aria-hidden="true"></span>
+            </button>
+          </article>
+
+          <!-- Anime -->
+          <article class="glass card tilt anime-card" data-reveal style="--delay:240ms; --tilt: 1.4">
+            <div class="anime__art" aria-hidden="true">
+              <div class="anime__moon"></div>
+              <div class="anime__haze"></div>
+              <svg class="anime__city" viewBox="0 0 760 360" preserveAspectRatio="xMaxYMax meet">
+                <defs>
+                  <linearGradient id="city-a" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#aab0ba" stop-opacity="0.34"/>
+                    <stop offset="1" stop-color="#0b0c0e" stop-opacity="0.96"/>
+                  </linearGradient>
+                  <linearGradient id="city-b" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#6e7480" stop-opacity="0.38"/>
+                    <stop offset="1" stop-color="#08090b" stop-opacity="0.98"/>
+                  </linearGradient>
+                  <pattern id="city-windows" width="14" height="18" patternUnits="userSpaceOnUse">
+                    <rect x="3" y="4" width="3" height="5" fill="#ffffff" fill-opacity="0.26"/>
+                    <rect x="9" y="11" width="2" height="4" fill="#ffffff" fill-opacity="0.14"/>
+                  </pattern>
+                </defs>
+                <g fill="url(#city-b)">
+                  <rect x="352" y="228" width="34" height="132"/>
+                  <rect x="394" y="184" width="42" height="176"/>
+                  <rect x="444" y="238" width="30" height="122"/>
+                  <rect x="482" y="150" width="48" height="210"/>
+                  <rect x="538" y="206" width="34" height="154"/>
+                  <rect x="580" y="118" width="46" height="242"/>
+                  <rect x="634" y="196" width="32" height="164"/>
+                  <rect x="674" y="146" width="52" height="214"/>
+                  <rect x="732" y="216" width="34" height="144"/>
+                </g>
+                <g fill="url(#city-a)">
+                  <rect x="380" y="262" width="34" height="98"/>
+                  <rect x="510" y="230" width="38" height="130"/>
+                  <rect x="606" y="202" width="36" height="158"/>
+                  <rect x="700" y="240" width="44" height="120"/>
+                </g>
+                <g fill="url(#city-windows)" opacity="0.9">
+                  <rect x="484" y="156" width="44" height="170"/>
+                  <rect x="582" y="124" width="42" height="200"/>
+                  <rect x="676" y="152" width="48" height="170"/>
+                </g>
+                <g stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.2" fill="none">
+                  <path d="M508 150V76M500 92h16M606 118V52M598 68h16M702 146V88"/>
+                  <circle cx="508" cy="74" r="2" fill="#ffffff" fill-opacity="0.5" stroke="none"/>
+                  <circle cx="606" cy="50" r="2" fill="#ffffff" fill-opacity="0.45" stroke="none"/>
+                </g>
+                <g stroke="#ffffff" stroke-opacity="0.07" stroke-width="1">
+                  <path d="M352 228h408M394 184h42M482 150h48M580 118h46M674 146h52"/>
+                </g>
+              </svg>
+              <div class="anime__scan"></div>
+            </div>
+
+            <span class="anime__pill glass">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 14.6 9l6 .9-4.3 4.2 1 6-5.3-2.8L6.7 20l1-6L3.4 9.9l6-.9L12 3.6Z"/></svg>
+              favorito
+            </span>
+
+            <div class="anime__copy">
+              <span class="eyebrow eyebrow--plain">Anime favorito</span>
+              <h3 class="anime__title"><span class="anime__prefix">Cyberpunk:</span> <span class="anime__name">Edgerunners</span></h3>
+              <p>Meu favorito. Daqueles que continuam na cabeça muito depois dos créditos.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TRILHA ============================== -->
+    <section class="section track-section" id="trilha" aria-labelledby="trilha-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head__main">
+            <span class="eyebrow" data-reveal><span class="eyebrow__num">03</span>Trilha</span>
+            <h2 class="section-title" id="trilha-title" data-reveal style="--delay:80ms">O som deste <em>lugar.</em></h2>
+          </div>
+          <p class="section-lead" data-reveal style="--delay:160ms">Poster Boy, do 2hollis. Deixe tocando enquanto explora o resto.</p>
+        </header>
+
+        <div class="window glass track-card" data-reveal style="--delay:80ms">
+          <div class="track-card__glow" aria-hidden="true"></div>
+          <div class="window__bar">
+            <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window__title">tocando agora</span>
+            <span class="window__meta">em loop</span>
+          </div>
+
+          <div class="track-card__body">
+            <div class="track-card__head">
+              <div class="track-card__id">
+                <div class="track-card__cover">
+                  <img src="assets/images/poster-boy.svg" alt="" width="512" height="512" loading="lazy" decoding="async">
+                </div>
+                <div class="track-card__meta">
+                  <span class="track-card__kicker">trilha sonora · lado A</span>
+                  <h3 class="track-card__name">Poster Boy</h3>
+                  <p class="track-card__artist">2hollis</p>
+                </div>
+              </div>
+
+              <div class="track-card__side">
+                <div class="eq eq--track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <button class="btn-pill audio-toggle" id="track-toggle" type="button" aria-label="Ouvir Poster Boy">
+                  <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a.6.6 0 0 0 .9.5l10.2-6.5a.6.6 0 0 0 0-1L8.9 5a.6.6 0 0 0-.9.5Z"/></svg>
+                  <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+                  <span data-track-label>Ouvir agora</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="wave" id="waveform" role="slider" tabindex="0" aria-label="Progresso de Poster Boy" aria-valuemin="0" aria-valuemax="121" aria-valuenow="0" aria-valuetext="0:00 de 2:01">
+              <div class="wave__bars wave__bars--base" id="wave-base" aria-hidden="true"></div>
+              <div class="wave__bars wave__bars--fill" id="wave-fill" aria-hidden="true"></div>
+              <span class="sr-only">Use as setas do teclado para avançar ou voltar na música.</span>
+            </div>
+
+            <div class="track-card__foot">
+              <span class="track-card__status"><i aria-hidden="true"></i><span data-track-status>trilha deste lugar</span></span>
+              <span class="track-card__time"><span data-track-current>0:00</span> / <span data-track-duration>2:01</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== RODAPÉ ============================== -->
+  <footer class="site-footer" id="fim">
+    <div class="container">
+      <div class="footer__top">
+        <a class="brand brand--footer" href="#inicio" aria-label="Pedro — voltar ao início">
+          <span class="brand__mark" aria-hidden="true">P</span>
+          <span class="brand__name">Pedro</span>
+        </a>
+        <p class="footer__line">Feito com calma, código e algum ruído de fundo.</p>
+        <a class="footer__up" href="#inicio" aria-label="Voltar ao topo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </a>
+      </div>
+      <div class="footer__word" aria-hidden="true">PEDRO</div>
+      <div class="footer__bottom">
+        <span>© 2026 Pedro</span>
+        <span>arquivo pessoal — vol. 01</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================== PLAYER ============================== -->
+  <audio id="poster-boy" src="assets/audio/poster-boy.mp3" preload="metadata" loop playsinline></audio>
+
+  <button class="listen-prompt glass" id="listen-prompt" type="button" hidden>
+    <span class="listen-prompt__pulse" aria-hidden="true"><i></i></span>
+    <span class="listen-prompt__text"><small>o som está esperando</small><strong>ativar trilha</strong></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </button>
+
+  <aside class="player glass" id="player" aria-label="Player de música" data-state="idle">
+    <div class="player__top">
+      <div class="player__art" aria-hidden="true">
+        <img src="assets/images/poster-boy.svg" alt="" width="56" height="56" decoding="async">
+        <span class="player__art-gloss"></span>
+      </div>
+      <div class="player__meta">
+        <span class="player__eyebrow"><i class="player__dot" aria-hidden="true"></i><span id="player-status">trilha</span></span>
+        <span class="player__title" id="player-title">Poster Boy</span>
+        <span class="player__artist">2hollis</span>
+      </div>
+      <div class="eq eq--player" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <button class="player__play audio-toggle" id="player-play" type="button" aria-label="Reproduzir Poster Boy">
+        <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a.6.6 0 0 0 .9.5l10.2-6.5a.6.6 0 0 0 0-1L8.9 5a.6.6 0 0 0-.9.5Z"/></svg>
+        <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+        <span class="player__play-ring" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="player__timeline">
+      <div class="seek" id="player-seek" role="slider" tabindex="0" aria-label="Progresso da música" aria-valuemin="0" aria-valuemax="121" aria-valuenow="0" aria-valuetext="0:00 de 2:01">
+        <div class="seek__track">
+          <div class="seek__fill" id="player-fill"></div>
+          <div class="seek__thumb" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="player__times"><span id="player-current">0:00</span><span id="player-duration">2:01</span></div>
+    </div>
+
+    <div class="player__bottom">
+      <div class="player__volume">
+        <button class="player__mute" id="player-mute" type="button" aria-label="Silenciar" aria-pressed="false">
+          <svg class="icon icon-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12.5 5v14l-4.9-4.5H4z"/><path class="wave-1" d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path class="wave-2" d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>
+          <svg class="icon icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12.5 5v14l-4.9-4.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        </button>
+        <div class="seek seek--volume" id="player-volume" role="slider" tabindex="0" aria-label="Volume da música" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" aria-valuetext="55%">
+          <div class="seek__track">
+            <div class="seek__fill" id="volume-fill"></div>
+            <div class="seek__thumb" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <span class="player__loop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5 20.5 7 17 10.5M4 11V9a2 2 0 0 1 2-2h14.5M7 20.5 3.5 17 7 13.5M20 13v2a2 2 0 0 1-2 2H3.5"/></svg>
+        loop
+      </span>
+    </div>
+  </aside>
+
+  <!-- ============================== MENU MOBILE ============================== -->
+  <dialog class="menu-dialog glass" id="mobile-menu" aria-labelledby="menu-title">
+    <div class="menu-dialog__head">
+      <span class="eyebrow eyebrow--plain" id="menu-title">Navegar</span>
+      <button class="menu-dialog__close" id="menu-close" type="button" aria-label="Fechar menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="menu-dialog__nav" aria-label="Seções do site">
+      <a href="#inicio" data-menu-link><span class="menu-dialog__num">01</span><span class="menu-dialog__label">Início</span><span class="menu-dialog__sub">o começo</span></a>
+      <a href="#sobre" data-menu-link><span class="menu-dialog__num">02</span><span class="menu-dialog__label">Sobre</span><span class="menu-dialog__sub">sem formalidade</span></a>
+      <a href="#gostos" data-menu-link><span class="menu-dialog__num">03</span><span class="menu-dialog__label">Gostos</span><span class="menu-dialog__sub">código, bichos &amp; anime</span></a>
+      <a href="#trilha" data-menu-link><span class="menu-dialog__num">04</span><span class="menu-dialog__label">Trilha</span><span class="menu-dialog__sub">Poster Boy — 2hollis</span></a>
+    </nav>
+    <div class="menu-dialog__foot">
+      <span class="player__dot" aria-hidden="true"></span>
+      <span data-menu-status>trilha deste lugar</span>
+      <span class="menu-dialog__foot-time" id="menu-clock">--:--</span>
+    </div>
+  </dialog>
+
+  <div class="sr-only" id="announcer" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript-note">O conteúdo está aqui, mas o player e as animações precisam de JavaScript para funcionar. Ative o JavaScript para ouvir Poster Boy.</p>
+  </noscript>
+</body>
+</html>

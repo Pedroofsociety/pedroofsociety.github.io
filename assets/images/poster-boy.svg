@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="pb-title pb-desc">
+  <title id="pb-title">Capa abstrata de Poster Boy</title>
+  <desc id="pb-desc">Arte monocromática com um pôster inclinado, uma esfera metálica e o título Poster Boy.</desc>
+  <defs>
+    <radialGradient id="pb-bg" cx="72%" cy="10%" r="110%">
+      <stop offset="0" stop-color="#2a2e35"/>
+      <stop offset="0.48" stop-color="#121418"/>
+      <stop offset="1" stop-color="#060708"/>
+    </radialGradient>
+    <linearGradient id="pb-paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#202329"/>
+      <stop offset="0.55" stop-color="#111317"/>
+      <stop offset="1" stop-color="#08090b"/>
+    </linearGradient>
+    <linearGradient id="pb-chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.2" stop-color="#c4cad3"/>
+      <stop offset="0.43" stop-color="#60656e"/>
+      <stop offset="0.58" stop-color="#f0f2f4"/>
+      <stop offset="0.78" stop-color="#8e949e"/>
+      <stop offset="1" stop-color="#dedfe2"/>
+    </linearGradient>
+    <linearGradient id="pb-type" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#dfe2e6"/>
+      <stop offset="1" stop-color="#8e949e"/>
+    </linearGradient>
+    <linearGradient id="pb-vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.6" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.5"/>
+    </linearGradient>
+    <pattern id="pb-lines" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="2" height="7" fill="#ffffff" fill-opacity="0.08"/>
+    </pattern>
+    <filter id="pb-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+    <clipPath id="pb-poster-clip">
+      <rect x="62" y="44" width="388" height="424" rx="7"/>
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#pb-bg)"/>
+  <circle cx="412" cy="70" r="190" fill="#ffffff" fill-opacity="0.045"/>
+
+  <g transform="rotate(-6 256 256)">
+    <rect x="76" y="60" width="388" height="424" rx="8" fill="#000000" fill-opacity="0.65" filter="url(#pb-shadow)"/>
+    <rect x="62" y="44" width="388" height="424" rx="7" fill="url(#pb-paper)" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.4"/>
+    <g clip-path="url(#pb-poster-clip)">
+      <rect x="62" y="210" width="388" height="150" fill="url(#pb-lines)" opacity="0.55"/>
+      <circle cx="322" cy="174" r="118" fill="url(#pb-chrome)"/>
+      <circle cx="367" cy="143" r="101" fill="#0d0f12" fill-opacity="0.93"/>
+      <circle cx="322" cy="174" r="118" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+      <rect x="62" y="248" width="388" height="1" fill="#ffffff" fill-opacity="0.16"/>
+      <text x="86" y="91" font-family="'Arial Black', Impact, 'Arial Narrow', sans-serif" font-weight="900" font-size="19" letter-spacing="3.2" fill="#eef0f2">2HOLLIS</text>
+      <text x="426" y="91" text-anchor="end" font-family="'Courier New', monospace" font-size="11" letter-spacing="1.8" fill="#ffffff" fill-opacity="0.48">LADO A / 01</text>
+      <line x1="86" y1="108" x2="426" y2="108" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1"/>
+      <text x="256" y="340" text-anchor="middle" textLength="326" lengthAdjust="spacingAndGlyphs" font-family="'Arial Black', Impact, 'Arial Narrow', sans-serif" font-weight="900" font-size="86" fill="url(#pb-type)">POSTER</text>
+      <text x="256" y="430" text-anchor="middle" textLength="292" lengthAdjust="spacingAndGlyphs" font-family="'Arial Black', Impact, 'Arial Narrow', sans-serif" font-weight="900" font-size="86" fill="none" stroke="#eef0f2" stroke-width="2.2" stroke-opacity="0.92">BOY</text>
+      <text x="86" y="455" font-family="'Courier New', monospace" font-size="9.5" letter-spacing="1.4" fill="#ffffff" fill-opacity="0.4">PEDRO · ARQUIVO PESSOAL</text>
+    </g>
+  </g>
+  <rect width="512" height="512" fill="url(#pb-vignette)"/>
+</svg>
