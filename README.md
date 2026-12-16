@@ -56,7 +56,7 @@ pedro/
 ## O que tem no site
 
 1. **Hero (`#inicio`)** — palavra **PEDRO** gigante em prata/cromo com entrada animada letra a letra, disco de vinil girando ao fundo, orbes de luz, textura de grão e brilho que segue o ponteiro. As letras reagem à proximidade do cursor e o disco faz uma paralaxe suave.
-2. **Sobre (`#sobre`)** — uma janela de vidro estilo macOS (`sobre-mim.txt`) com os três parágrafos de apresentação, selo giratório com a letra “P” e assinatura.
+2. **Sobre (`#sobre`)** — uma janela de vidro estilo macOS (`sobre-mim.txt`) com os três parágrafos de apresentação, avatar em círculo e assinatura.
 3. **Gostos (`#gostos`)** — grade bento com dois cartões:
    - **Linguagens** — abas acessíveis Python / C++ / Luau (Luau é a padrão), com trecho de código, “selo” e indicador deslizante.
    - **Companhia** — cachorro e gato em SVG cujas pupilas seguem o ponteiro; clicar faz carinho e solta corações.

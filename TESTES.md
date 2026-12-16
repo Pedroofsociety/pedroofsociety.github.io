@@ -128,3 +128,10 @@ A pedido do autor: o cartão de anime (Edgerunners) foi removido da seção Gost
 - **Fluidez geral:** entradas da página e revelações ao rolar um pouco mais longas e suaves (letras do hero com cascata maior, revelações com mais deslocamento e blur), paralaxe do disco mais lenta (`0.8s`), tilt dos cartões mais macio (`cardTiltLerp` `0.09`) e saída do gate em `0.8s`.
 
 Verificado localmente **11/11** (cartão ausente, grade com 2 cartões nos dois layouts, roda gradual até o alvo, Home/âncoras exatos, reduced motion e mobile sem overflow, zero erros) + suíte do gate reexecutada: **17/17**. Reconferência ao vivo após o deploy.
+
+## Atualização — avatar no lugar do selo e textos do Sobre
+
+- O selo giratório com a letra “P” da janela Sobre foi removido (HTML e CSS) e substituído por um avatar circular (`assets/images/avatar.jpg`, recorte 720×720 da imagem enviada pelo autor), com anel de luz girando, leve flutuação e legenda “eu, em versão anime.”
+- Textos da seção Sobre reescritos a pedido: título “Prazer, Pedro.” e lead “Um retrato falado em três parágrafos — do jeito que eu contaria pra alguém que acabou de chegar.” (removidos “Sem roteiro, sem formalidade.” e “Só algumas linhas sobre quem está do outro lado da tela.”)
+
+Verificado localmente e ao vivo: **6/6** (selo ausente, avatar carregado em círculo 150px/84px, textos novos, textos antigos fora da página, gate e áudio intactos, zero erros).

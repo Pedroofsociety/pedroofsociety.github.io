@@ -1007,15 +1007,6 @@ body.is-scrolled .hero__index {
     gap: 22px;
   }
 
-  .seal {
-    width: 96px;
-    height: 96px;
-  }
-
-  .seal__p {
-    font-size: 50px;
-  }
-
   .about-hello {
     font-size: clamp(2.4rem, 12vw, 3.2rem);
   }

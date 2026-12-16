@@ -233,9 +233,9 @@
   to { transform: rotate(360deg); }
 }
 
-@keyframes sealSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@keyframes avatarFloat {
+  from { transform: translateY(-3px); }
+  to { transform: translateY(3px); }
 }
 
 @keyframes eqBounce {
@@ -471,7 +471,8 @@
   }
 
   .vinyl__spin,
-  .seal__ring,
+  .avatar,
+  .avatar::before,
   .ambient__orb,
   .ambient__beam,
   .hero__mouse i,
@@ -545,8 +546,7 @@
   .section-title em,
   .about-hello em,
   .card__title em,
-  .about-sign,
-  .seal__p {
+  .about-sign {
     background: none !important;
     color: #111111 !important;
     -webkit-text-fill-color: #111111 !important;

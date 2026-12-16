@@ -389,7 +389,8 @@ html {
 html.is-document-hidden .ambient__orb,
 html.is-document-hidden .ambient__beam,
 html.is-document-hidden .vinyl__spin,
-html.is-document-hidden .seal__ring {
+html.is-document-hidden .avatar,
+html.is-document-hidden .avatar::before {
   animation-play-state: paused;
 }
 
