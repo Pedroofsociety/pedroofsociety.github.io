@@ -140,4 +140,10 @@ Verificado localmente e ao vivo: **6/6** (selo ausente, avatar carregado em cír
 
 A pedido do autor: removidos o disco de vinil atrás do PEDRO (com halo e adesivo "lado A"), a fileira de metadados e a tagline do hero, o selo com a letra "P" do gate, a legenda sob o avatar ("eu, em versão anime."), os microtextos decorativos ("somente leitura", "em loop", "provavelmente pensando em algum projeto"), o kicker "lado A" da trilha e o eyebrow "Coordenadas" (agora "Gostos"). Texto do botão de rolagem simplificado ("role para baixo") e frase do rodapé simplificada ("Feito por Pedro."). O hero ficou só com o título gigante, as letras continuam reagindo ao cursor e o parallax do disco saiu do JS junto.
 
-Verificado localmente e ao vivo: **5/5** (disco/sticker/tagline/meta/selos ausentes do DOM, PEDRO centralizado e visível, gate com botão único "Descobrir" abrindo com música, avatar sem legenda, zero erros).
+Verificado localmente e ao vivo: **5/5** (disco/sticker/tagline/meta/selos ausentes do DOM, PEDRO centralizado e visível, gate com botão único "Descobrir" abrindo com música, avatar sem legenda, zero erros) + gate revalidado **17/17**.
+
+## Atualização — efeitos ambientes no hero
+
+Sem o disco, o hero ficou um vazio preto; foram adicionados efeitos simples e discretos (sem elementos novos de conteúdo): brilho radial pulsante atrás do título (`.hero__center::before`, `corePulse`), anel de luz finíssimo girando devagar (`coreRingSpin`), poeira de estrelas cintilante sobre as seções (`.ambient__stars`, `starsPulse`), orbes de deriva reforçados e grão um pouco mais presente. Todos param com `prefers-reduced-motion` e em aba oculta.
+
+Verificado localmente e ao vivo: **3/3** (animações `starsPulse`/`corePulse` ativas, título protagonista, zero erros) + capturas do hero e do Sobre revisadas.

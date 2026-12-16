@@ -226,6 +226,39 @@
   padding: clamp(8px, 2vh, 26px) 0;
 }
 
+/* Brilho central atrás do título: preenche o vazio sem virar um objeto */
+.hero__center::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(88vmin, 880px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(178, 190, 210, 0.29) 0%, rgba(126, 136, 156, 0.11) 45%, transparent 68%);
+  filter: blur(28px);
+  transform: translate(-50%, -50%);
+  animation: corePulse 10s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Anel de luz finíssimo girando atrás do título (arcos suaves, sem virar disco) */
+.hero__center::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(96vmin, 940px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(222, 230, 242, 0.22) 50deg, transparent 110deg, transparent 180deg, rgba(222, 230, 242, 0.11) 230deg, transparent 295deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  transform: translate(-50%, -50%);
+  animation: coreRingSpin 46s linear infinite;
+  pointer-events: none;
+}
+
 .hero__title {
   position: relative;
   z-index: 3;
