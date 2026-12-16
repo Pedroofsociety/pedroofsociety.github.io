@@ -55,7 +55,7 @@ pedro/
 
 ## O que tem no site
 
-1. **Hero (`#inicio`)** — palavra **PEDRO** gigante em prata/cromo com entrada animada letra a letra, disco de vinil girando ao fundo, orbes de luz, textura de grão e brilho que segue o ponteiro. As letras reagem à proximidade do cursor e o disco faz uma paralaxe suave.
+1. **Hero (`#inicio`)** — palavra **PEDRO** gigante em prata/cromo, sozinha no centro, com entrada animada letra a letra; orbes de luz, textura de grão e brilho que segue o ponteiro ao fundo. As letras reagem à proximidade do cursor.
 2. **Sobre (`#sobre`)** — uma janela de vidro estilo macOS (`sobre-mim.txt`) com os três parágrafos de apresentação, avatar em círculo e assinatura.
 3. **Gostos (`#gostos`)** — grade bento com dois cartões:
    - **Linguagens** — abas acessíveis Python / C++ / Luau (Luau é a padrão), com trecho de código, “selo” e indicador deslizante.
@@ -74,7 +74,7 @@ pedro/
 Tudo fica em `index.html`, em português, com comentários separando as seções.
 
 - **Apresentação:** procure `.about-copy`. Cada parágrafo é um `<p>`; o texto pode ser editado diretamente.
-- **Títulos de seção, legendas e microtextos:** estão nos próprios elementos (procure por `section-head`, `eyebrow`, `hero__tagline`, `card__title` etc.).
+- **Títulos de seção, legendas e microtextos:** estão nos próprios elementos (procure por `section-head`, `eyebrow`, `card__title` etc.).
 - **Ano do rodapé:** `.footer__bottom` (`© 2026 Pedro`).
 - **Metadados** (título da aba, descrição, Open Graph): `<head>` do `index.html`.
 

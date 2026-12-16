@@ -213,32 +213,7 @@
   padding-bottom: 26px;
 }
 
-.hero__meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  color: #878d97;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 400;
-  letter-spacing: 0.16em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
 
-.hero__meta-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  white-space: nowrap;
-}
-
-.hero__meta-item i {
-  width: 26px;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-}
 
 .hero__center {
   position: relative;
@@ -268,41 +243,6 @@
   filter: drop-shadow(0 26px 44px rgba(0, 0, 0, 0.62));
 }
 
-.hero__tagline {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(12px, 1.6vw, 20px);
-  margin-top: clamp(14px, 2.4vh, 26px);
-  color: #9da3ad;
-  font-size: clamp(12.5px, 1.15vw, 15px);
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  line-height: 1.5;
-  text-align: center;
-  text-wrap: balance;
-}
-
-.hero__tagline em {
-  color: #e8eaed;
-  font-family: var(--font-serif);
-  font-size: 1.42em;
-  font-style: italic;
-  letter-spacing: 0.005em;
-  line-height: 0.8;
-  white-space: nowrap;
-}
-
-.hero__tagline-rule {
-  flex: 0 0 auto;
-  width: clamp(32px, 6vw, 86px);
-  height: 1px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.3));
-}
-
-.hero__tagline-rule:last-child {
-  transform: scaleX(-1);
-}
 
 .hero__bottom {
   position: relative;
@@ -433,28 +373,7 @@ body.is-scrolled .hero__index {
 }
 
 /* Disco de vinil atrás do nome */
-.hero__disc {
-  position: absolute;
-  top: 48%;
-  left: 55%;
-  z-index: 0;
-  width: clamp(340px, 68vmin, 700px);
-  aspect-ratio: 1;
-  pointer-events: none;
-  transform:
-    translate3d(calc(-50% + var(--px, 0) * 20px), calc(-50% + var(--py, 0) * 16px + var(--sy, 0) * 0.16px), 0)
-    rotate(calc(var(--sy, 0) * 0.012deg));
-  transition: transform 0.8s var(--ease-soft);
-  will-change: transform;
-}
 
-.hero__halo {
-  position: absolute;
-  inset: -18%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(170, 182, 202, 0.13) 0%, rgba(130, 140, 158, 0.05) 42%, transparent 68%);
-  filter: blur(26px);
-}
 
 /* ==========================================================================
    Seções
@@ -563,13 +482,6 @@ body.is-scrolled .hero__index {
   text-align: center;
 }
 
-.about-aside__caption {
-  color: #6f7580;
-  font-family: var(--font-serif);
-  font-size: 17px;
-  font-style: italic;
-  line-height: 1.25;
-}
 
 .about-copy {
   max-width: 700px;
@@ -662,12 +574,6 @@ body.is-scrolled .hero__index {
   line-height: 0.9;
 }
 
-.about-foot-note {
-  color: #686e78;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-}
 
 /* ==========================================================================
    Gostos — grade
@@ -810,12 +716,6 @@ body.is-scrolled .hero__index {
   }
 }
 
-@media (max-width: 900px) {
-  .hero__sticker {
-    display: none !important;
-  }
-}
-
 @media (max-width: 860px) {
   .section-head {
     flex-direction: column;
@@ -844,9 +744,6 @@ body.is-scrolled .hero__index {
     text-align: left;
   }
 
-  .about-aside__caption {
-    font-size: 16px;
-  }
 }
 
 @media (max-width: 760px) {
@@ -902,38 +799,15 @@ body.is-scrolled .hero__index {
     padding-bottom: 176px;
   }
 
-  .hero__meta {
-    justify-content: flex-start;
-    font-size: 9.5px;
-    letter-spacing: 0.14em;
-  }
 
-  .hero__meta-item--right {
-    display: none;
-  }
 
   .hero__title {
     font-size: clamp(5.8rem, 26vw, 13rem);
     letter-spacing: -0.03em;
   }
 
-  .hero__tagline {
-    max-width: 30ch;
-    margin-top: 18px;
-    font-size: 13px;
-    line-height: 1.6;
-  }
 
-  .hero__tagline-rule {
-    display: none;
-  }
 
-  .hero__disc {
-    top: 45%;
-    left: 56%;
-    width: clamp(300px, 88vw, 460px);
-    opacity: 0.9;
-  }
 
   .hero__bottom {
     justify-content: flex-start;
@@ -993,10 +867,6 @@ body.is-scrolled .hero__index {
     width: calc(100% - 36px);
   }
 
-  .hero__disc {
-    left: 54%;
-    width: clamp(280px, 92vw, 420px);
-  }
 
   .hero__title {
     font-size: clamp(5.2rem, 25.5vw, 10rem);
@@ -1027,10 +897,6 @@ body.is-scrolled .hero__index {
 }
 
 @media (max-width: 380px) {
-  .hero__meta {
-    font-size: 9px;
-    letter-spacing: 0.11em;
-  }
 
   .hero__title {
     font-size: clamp(4.9rem, 25vw, 7rem);
@@ -1084,14 +950,7 @@ body.is-scrolled .hero__index {
     padding: 4px 0;
   }
 
-  .hero__tagline {
-    margin-top: 10px;
-    font-size: 12.5px;
-  }
 
-  .hero__tagline-rule {
-    display: none;
-  }
 }
 
 /* Paisagem larga (player na coluna da direita): o conteúdo central usa só a
@@ -1105,11 +964,6 @@ body.is-scrolled .hero__index {
     font-size: clamp(4rem, min(22vw, 34vh), 9rem);
   }
 
-  .hero__disc {
-    top: 52%;
-    left: calc((100% - var(--player-width) - 68px) / 2);
-    width: clamp(220px, 62vh, 380px);
-  }
 }
 
 /* Paisagem estreita (player ocupa a largura toda embaixo): o conteúdo fica
@@ -1123,9 +977,6 @@ body.is-scrolled .hero__index {
     padding-bottom: 158px;
   }
 
-  .hero__meta {
-    display: none;
-  }
 
   .hero__center {
     padding: 0;
@@ -1135,17 +986,7 @@ body.is-scrolled .hero__index {
     font-size: clamp(3.4rem, min(21vw, 25vh), 7rem);
   }
 
-  .hero__tagline {
-    margin-top: 4px;
-    font-size: 12px;
-  }
 
-  .hero__disc {
-    top: 42%;
-    left: 50%;
-    width: clamp(170px, 52vh, 300px);
-    opacity: 0.8;
-  }
 }
 
 /* Alturas mínimas (320–400px): só o título, para nada encostar no player. */
@@ -1154,7 +995,4 @@ body.is-scrolled .hero__index {
     padding-bottom: 146px;
   }
 
-  .hero__tagline {
-    display: none;
-  }
 }

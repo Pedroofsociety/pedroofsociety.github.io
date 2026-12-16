@@ -135,3 +135,9 @@ Verificado localmente **11/11** (cartão ausente, grade com 2 cartões nos dois 
 - Textos da seção Sobre reescritos a pedido: título “Prazer, Pedro.” e lead “Um retrato falado em três parágrafos — do jeito que eu contaria pra alguém que acabou de chegar.” (removidos “Sem roteiro, sem formalidade.” e “Só algumas linhas sobre quem está do outro lado da tela.”)
 
 Verificado localmente e ao vivo: **6/6** (selo ausente, avatar carregado em círculo 150px/84px, textos novos, textos antigos fora da página, gate e áudio intactos, zero erros).
+
+## Atualização — varredura "menos IA": fora disco, selos e frases feitas
+
+A pedido do autor: removidos o disco de vinil atrás do PEDRO (com halo e adesivo "lado A"), a fileira de metadados e a tagline do hero, o selo com a letra "P" do gate, a legenda sob o avatar ("eu, em versão anime."), os microtextos decorativos ("somente leitura", "em loop", "provavelmente pensando em algum projeto"), o kicker "lado A" da trilha e o eyebrow "Coordenadas" (agora "Gostos"). Texto do botão de rolagem simplificado ("role para baixo") e frase do rodapé simplificada ("Feito por Pedro."). O hero ficou só com o título gigante, as letras continuam reagindo ao cursor e o parallax do disco saiu do JS junto.
+
+Verificado localmente e ao vivo: **5/5** (disco/sticker/tagline/meta/selos ausentes do DOM, PEDRO centralizado e visível, gate com botão único "Descobrir" abrindo com música, avatar sem legenda, zero erros).

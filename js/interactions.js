@@ -285,10 +285,6 @@
       if (progressBar) progressBar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
       document.body.classList.toggle("is-scrolled", y > 24);
 
-      if (hero && !prefersReduced()) {
-        hero.style.setProperty("--sy", String(clamp(y, 0, window.innerHeight * 1.25)));
-      }
-
       updateActiveNav();
     }
 
@@ -614,8 +610,6 @@
 
     function resetHeroMotion() {
       if (!hero) return;
-      hero.style.setProperty("--px", "0");
-      hero.style.setProperty("--py", "0");
       heroLetters.forEach(function (s) {
         s.tx = 0; s.ty = 0; s.tr = 0;
       });
@@ -625,12 +619,6 @@
     if (hero && heroLetters.length) {
       hero.addEventListener("pointermove", function (event) {
         if (!isHoverPointer(event)) return;
-
-        var heroRect = hero.getBoundingClientRect();
-        var nx = clamp((event.clientX - heroRect.left) / Math.max(1, heroRect.width) - 0.5, -0.5, 0.5);
-        var ny = clamp((event.clientY - heroRect.top) / Math.max(1, heroRect.height) - 0.5, -0.5, 0.5);
-        hero.style.setProperty("--px", nx.toFixed(3));
-        hero.style.setProperty("--py", ny.toFixed(3));
 
         for (var i = 0; i < heroLetters.length; i++) {
           var s = heroLetters[i];
@@ -653,14 +641,6 @@
 
       hero.addEventListener("pointerleave", resetHeroMotion);
       resetCallbacks.push(resetHeroMotion);
-    }
-
-    if (heroInner) {
-      heroInner.addEventListener("pointerleave", function () {
-        if (!hero) return;
-        hero.style.setProperty("--px", "0");
-        hero.style.setProperty("--py", "0");
-      });
     }
 
     /* ----------------------------------------------------------------------

@@ -25,37 +25,13 @@
   animation: playerIn 1.15s var(--ease-out) 700ms both;
 }
 
-.js .hero__meta {
-  opacity: 0;
-}
 
-.js.is-loaded .hero__meta {
-  animation: fadeUp 1.05s var(--ease-out) 220ms both;
-}
 
-.js .hero__disc .vinyl {
-  opacity: 0;
-}
 
-.js.is-loaded .hero__disc .vinyl {
-  animation: discIn 1.8s var(--ease-out) 260ms both;
-}
 
-.js .hero__disc .hero__halo {
-  opacity: 0;
-}
 
-.js.is-loaded .hero__disc .hero__halo {
-  animation: haloIn 2.2s var(--ease-out) 120ms both;
-}
 
-.js .hero__disc .hero__sticker {
-  opacity: 0;
-}
 
-.js.is-loaded .hero__disc .hero__sticker {
-  animation: stickerIn 1.1s var(--ease-out) 1120ms both;
-}
 
 .js .letter__reveal {
   opacity: 0;
@@ -68,13 +44,7 @@
   animation-delay: calc(260ms + var(--i, 0) * 95ms);
 }
 
-.js .hero__tagline {
-  opacity: 0;
-}
 
-.js.is-loaded .hero__tagline {
-  animation: fadeUp 1.2s var(--ease-out) 820ms both;
-}
 
 .js .hero__bottom {
   opacity: 0;
@@ -148,13 +118,8 @@
 .hero__index,
 .footer__up,
 .player__mute,
-.menu-dialog__close,
-.hero__sticker {
+.menu-dialog__close {
   -webkit-tap-highlight-color: transparent;
-}
-
-.hero__sticker {
-  will-change: transform;
 }
 
 .hero__scroll:hover .hero__mouse {
@@ -213,25 +178,9 @@
   }
 }
 
-@keyframes discIn {
-  from { opacity: 0; filter: blur(10px); transform: scale(0.8) rotate(-20deg); }
-  to { opacity: 1; filter: blur(0); transform: scale(1) rotate(0deg); }
-}
 
-@keyframes haloIn {
-  from { opacity: 0; transform: scale(0.8); }
-  to { opacity: 1; transform: scale(1); }
-}
 
-@keyframes stickerIn {
-  from { opacity: 0; transform: translate(-50%, -36%) rotate(3deg) scale(0.9); }
-  to { opacity: 1; transform: translate(-50%, -50%) rotate(-5deg) scale(1); }
-}
 
-@keyframes vinylSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
 
 @keyframes avatarFloat {
   from { transform: translateY(-3px); }
@@ -382,9 +331,6 @@
   animation: gateIn 0.7s 0.46s var(--ease-out) both;
 }
 
-.js .gate.is-active .gate__foot {
-  animation: gateIn 0.7s 0.66s var(--ease-out) both;
-}
 
 /* Trilha: pulso das barras, brilho do playhead, varredura na capa e respiro do cartão */
 @keyframes wavePulse {
@@ -447,11 +393,7 @@
 
   .js .menubar,
   .js .player,
-  .js .hero__meta,
-  .js .hero__tagline,
   .js .hero__bottom,
-  .js .hero__disc .vinyl,
-  .js .hero__disc .hero__halo,
   .js .letter__reveal,
   .js [data-reveal],
   .js .card.tilt[data-reveal] {
@@ -460,17 +402,11 @@
     transform: none !important;
   }
 
-  .js .hero__disc .hero__sticker {
-    opacity: 1 !important;
-    filter: none !important;
-    transform: translate(-50%, -50%) rotate(-5deg) !important;
-  }
 
   .js [data-reveal]:not(.is-visible) {
     pointer-events: auto;
   }
 
-  .vinyl__spin,
   .avatar,
   .avatar::before,
   .ambient__orb,
@@ -520,7 +456,6 @@
   .ambient,
   .pointer-glow,
   .grain,
-  .hero__disc,
   .menu-dialog,
   .skip-link {
     display: none !important;
@@ -534,8 +469,6 @@
 
   .js [data-reveal],
   .js .letter__reveal,
-  .js .hero__meta,
-  .js .hero__tagline,
   .js .hero__bottom {
     opacity: 1 !important;
     filter: none !important;
