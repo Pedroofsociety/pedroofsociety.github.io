@@ -382,12 +382,51 @@
   animation: gateIn 0.7s 0.46s var(--ease-out) both;
 }
 
-.js .gate.is-active .gate__skip {
-  animation: gateIn 0.7s 0.58s var(--ease-out) both;
-}
-
 .js .gate.is-active .gate__foot {
   animation: gateIn 0.7s 0.66s var(--ease-out) both;
+}
+
+/* Trilha: pulso das barras, brilho do playhead, varredura na capa e respiro do cartão */
+@keyframes wavePulse {
+  from {
+    transform: scaleY(0.8);
+  }
+  to {
+    transform: scaleY(1.14);
+  }
+}
+
+@keyframes playheadGlow {
+  from {
+    opacity: 0.45;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+  }
+  to {
+    opacity: 1;
+    box-shadow: 0 0 16px rgba(255, 255, 255, 0.65);
+  }
+}
+
+@keyframes coverSheen {
+  0% {
+    transform: translateX(-75%);
+  }
+  55%,
+  100% {
+    transform: translateX(75%);
+  }
+}
+
+@keyframes trackGlow {
+  0%,
+  100% {
+    border-color: rgba(255, 255, 255, 0.09);
+    filter: brightness(1);
+  }
+  50% {
+    border-color: rgba(255, 255, 255, 0.17);
+    filter: brightness(1.05);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

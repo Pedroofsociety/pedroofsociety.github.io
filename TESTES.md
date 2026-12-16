@@ -105,16 +105,17 @@ Capturas revisadas em 1440×900, 1024×768, 768×1024, 390×844, 360×740, 320×
 
 ## Atualização — tela de entrada (gate de som)
 
-Depois da publicação no GitHub Pages (https://pedroofsociety.github.io/), foi adicionada a tela de entrada: o site abre coberto por um painel de vidro com o botão **“Entrar e ouvir”**; o clique (a ativação exigida pelos navegadores) dissolve a tela e começa a música com fade-in de ~1,5 s. Verificado localmente e no site publicado:
+Depois da publicação no GitHub Pages (https://pedroofsociety.github.io/), foi adicionada a tela de entrada: o site abre coberto por um painel de vidro com um único botão **“Descobrir”** sobre o blur; o clique (a ativação exigida pelos navegadores) dissolve a tela e começa a música com fade-in de ~1,5 s. Verificado localmente e no site publicado:
 
 - Gate aparece ao abrir, com rolagem travada, foco no botão e silêncio total (sem prompt).
 - “Entrar e ouvir”: fade monótono até o volume `0.55`, gate some e a rolagem destrava.
 - Clique no fundo da tela também entra com som.
-- “Entrar sem som”: abre em silêncio; o player continua iniciando a música depois.
-- Teclado (Enter no botão focado) funciona; foco preso nos botões do gate.
+- Botão único “Descobrir” — sem opção de entrar sem som; o clique no fundo da tela também entra.
+- Teclado (Enter no botão focado) funciona; foco (Tab) preso no botão do gate.
+- Trilha animada: tocando, as barras da waveform pulsam em onda (`wavePulse`, com atraso por barra), o playhead brilha (`playheadGlow`), a capa recebe varredura de luz (`coverSheen`) e o cartão respira em brilho (`trackGlow`); pausando, tudo para.
 - `prefers-reduced-motion`: gate sai rápido e a música toca.
 - Mobile (390×844): painel e botão dentro da tela; toque funciona.
 - Sem JavaScript: o gate não aparece e o conteúdo fica visível.
 - Política de autoplay restritiva: o clique do gate libera a música mesmo com autoplay proibido.
 
-Resultado: **14/14** verificações locais + reconferência ao vivo no endereço publicado (clique → `playing`, fade até `0.55`, zero requisições externas e zero erros). Com `gate.enabled: false` em `js/config.js`, volta o comportamento anterior (autoplay ao carregar, com o prompt como reserva).
+Resultado: **17/17** verificações locais + reconferência ao vivo no endereço publicado (clique → `playing`, fade até `0.55`, zero requisições externas e zero erros). Com `gate.enabled: false` em `js/config.js`, volta o comportamento anterior (autoplay ao carregar, com o prompt como reserva).

@@ -1787,6 +1787,7 @@ html[data-audio-state="playing"] .eq--player {
   min-width: 1px;
   height: calc(var(--h, 0.5) * 100%);
   border-radius: 999px;
+  transform-origin: 50% 50%;
 }
 
 .wave__bars--base span {
@@ -1884,6 +1885,57 @@ html[data-audio-state="blocked"] .player {
 
 html[data-audio-state="blocked"] .track-card__cover {
   cursor: pointer;
+}
+
+/* Trilha "viva": enquanto toca, as barras respiram em onda (cada uma com seu
+   atraso --i), o playhead pulsa, a capa recebe uma varredura de luz e o
+   cartão inteiro ganha um respiro de brilho. */
+.track-card__cover {
+  position: relative;
+}
+
+.track-card__cover::after {
+  content: "";
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.16) 50%, transparent 58%);
+  transform: translateX(-75%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+html[data-audio-state="playing"] .track-card__cover {
+  box-shadow:
+    0 24px 48px -16px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 0 34px -6px rgba(230, 235, 242, 0.28);
+}
+
+html[data-audio-state="playing"] .track-card__cover::after {
+  opacity: 1;
+  animation: coverSheen 4.8s ease-in-out infinite;
+}
+
+html[data-audio-state="playing"] .wave__bars--base span {
+  animation: wavePulse 2.4s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * -70ms);
+}
+
+html[data-audio-state="playing"] .wave__bars--fill span {
+  animation: wavePulse 1.5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * -40ms);
+}
+
+html[data-audio-state="playing"] .wave::after {
+  animation: playheadGlow 2s ease-in-out infinite alternate;
+}
+
+html[data-audio-state="playing"] .track-card {
+  animation: trackGlow 4.5s ease-in-out infinite;
+}
+
+html[data-audio-state="playing"] .eq--track i {
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
 }
 
 /* ==========================================================================
@@ -2488,33 +2540,6 @@ html.js .gate.is-active {
 .eq--gate i {
   opacity: 0.95;
   animation-play-state: running;
-}
-
-.gate__skip {
-  display: block;
-  margin: 16px auto 0;
-  padding: 8px 12px;
-  border: 0;
-  background: none;
-  color: #8b919c;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: color 0.3s ease;
-}
-
-.gate__skip:hover {
-  color: #dde1e7;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.gate__skip:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.7);
-  outline-offset: 2px;
-  border-radius: 6px;
 }
 
 .gate__foot {

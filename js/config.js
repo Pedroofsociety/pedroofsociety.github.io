@@ -21,9 +21,9 @@ window.PEDRO_CONFIG = Object.freeze({
     storageKey: "pedro.audio.v1"
   }),
 
-  /* Tela de entrada: com enabled=true, o site abre com um botão "Entrar e
-     ouvir" — o clique libera o áudio (autoplay) e a música entra com fade.
-     Para desligar a tela e voltar ao autoplay direto, mude para false. */
+  /* Tela de entrada: com enabled=true, o site abre com um botão "Descobrir"
+     sobre o blur — o clique libera o áudio (autoplay) e a música entra com
+     fade. Para desligar a tela e voltar ao autoplay direto, mude para false. */
   gate: Object.freeze({
     enabled: true
   }),

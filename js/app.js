@@ -76,7 +76,6 @@
       prompt: document.getElementById("listen-prompt"),
       gate: document.getElementById("gate"),
       gateEnter: document.getElementById("gate-enter"),
-      gateSkip: document.getElementById("gate-skip"),
       playerPlay: document.getElementById("player-play"),
       playerSeek: document.getElementById("player-seek"),
       playerCurrent: document.getElementById("player-current"),
@@ -479,9 +478,9 @@
 
     /* ----------------------------------------------------------------------
        Tela de entrada (gate de som)
-       Cobre o site até o visitante clicar. O clique é a ativação que os
-       navegadores exigem para liberar áudio: "Entrar e ouvir" começa a
-       trilha com fade; "entrar sem som" apenas abre o site em silêncio.
+       Cobre o site até o visitante clicar em "Descobrir". O clique é a
+       ativação que os navegadores exigem para liberar áudio: a tela se
+       dissolve e a trilha começa com fade.
        ---------------------------------------------------------------------- */
     function setupGate(ctrl, state) {
       var enabled = !(CONFIG.gate && CONFIG.gate.enabled === false);
@@ -505,11 +504,11 @@
         try { title.focus({ preventScroll: true }); } catch (err) { title.focus(); }
       }
 
-      function openGate(withSound) {
+      function openGate() {
         if (opened) return;
         opened = true;
 
-        if (withSound && ctrl) {
+        if (ctrl) {
           try { ctrl.play({ source: "gate" }); } catch (err) { recordError("gate", err); }
         }
 
@@ -525,20 +524,17 @@
         }, reduceMotion ? 160 : 680);
       }
 
-      els.gateEnter.addEventListener("click", function () { openGate(true); });
-      if (els.gateSkip) {
-        els.gateSkip.addEventListener("click", function () { openGate(false); });
-      }
+      els.gateEnter.addEventListener("click", function () { openGate(); });
 
-      // Cliques no fundo (fora do painel) também entram com som.
+      // Cliques no fundo (fora do painel) também entram.
       els.gate.addEventListener("click", function (event) {
-        if (event.target === els.gate) openGate(true);
+        if (event.target === els.gate) openGate();
       });
 
-      // O foco fica preso nos dois botões enquanto a tela está aberta.
+      // O foco fica preso no botão enquanto a tela está aberta.
       els.gate.addEventListener("keydown", function (event) {
         if (event.key !== "Tab") return;
-        var items = [els.gateEnter, els.gateSkip].filter(Boolean);
+        var items = [els.gateEnter].filter(Boolean);
         if (!items.length) return;
         var first = items[0];
         var last = items[items.length - 1];
@@ -580,6 +576,7 @@
       for (var i = 0; i < values.length; i++) {
         var bar = document.createElement("span");
         bar.style.setProperty("--h", clamp(Number(values[i]) || 0.5, 0.08, 1).toFixed(3));
+        bar.style.setProperty("--i", String(i));
         frag.appendChild(bar);
       }
       layer.appendChild(frag);
