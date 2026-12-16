@@ -115,7 +115,6 @@
 .track-card__cover,
 .player__play,
 .btn-pill,
-.hero__index,
 .footer__up,
 .player__mute,
 .menu-dialog__close {
@@ -323,9 +322,6 @@
   animation: gateIn 0.7s 0.2s var(--ease-out) both;
 }
 
-.js .gate.is-active .gate__desc {
-  animation: gateIn 0.7s 0.32s var(--ease-out) both;
-}
 
 .js .gate.is-active .gate__enter {
   animation: gateIn 0.7s 0.46s var(--ease-out) both;

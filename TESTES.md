@@ -147,3 +147,10 @@ Verificado localmente e ao vivo: **5/5** (disco/sticker/tagline/meta/selos ausen
 Sem o disco, o hero ficou um vazio preto; foram adicionados efeitos simples e discretos (sem elementos novos de conteúdo): brilho radial pulsante atrás do título (`.hero__center::before`, `corePulse`), anel de luz finíssimo girando devagar (`coreRingSpin`), poeira de estrelas cintilante sobre as seções (`.ambient__stars`, `starsPulse`), orbes de deriva reforçados e grão um pouco mais presente. Todos param com `prefers-reduced-motion` e em aba oculta.
 
 Verificado localmente e ao vivo: **3/3** (animações `starsPulse`/`corePulse` ativas, título protagonista, zero erros) + capturas do hero e do Sobre revisadas.
+
+## Atualização — ajustes finos: fora o pill do hero e a descrição do gate
+
+- Removido o botão “01 Sobre mim” do canto inferior do hero (HTML e CSS); resta apenas o atalho “role para baixo”.
+- Removida a linha “Ao entrar, Poster Boy começa a tocar.” da tela de entrada; o painel ganhou mais respiro no topo (`padding-top` maior), descendo o “Bem-vindo ao arquivo pessoal de” e o “Pedro”.
+
+Verificado localmente e ao vivo (pill e descrição ausentes do DOM, `playing` após “Descobrir”, padding superior do painel aplicado, zero erros) + capturas do gate e do hero revisadas.

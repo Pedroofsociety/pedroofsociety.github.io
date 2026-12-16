@@ -338,57 +338,13 @@
   animation: scrollWheel 2.4s var(--ease-soft) infinite;
 }
 
-.hero__index {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-right: calc(var(--player-width) + 44px - clamp(18px, 4vw, 40px));
-  padding: 9px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.075);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.03);
-  color: #b4bac3;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  transition:
-    background 0.35s ease,
-    border-color 0.35s ease,
-    color 0.35s ease;
-}
 
-.hero__index:hover {
-  border-color: rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.065);
-  color: #f4f5f7;
-}
 
-.hero__index-num {
-  color: #6f7580;
-}
 
-.hero__index-label {
-  color: inherit;
-}
 
-.hero__index svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.5;
-  transition: transform 0.4s var(--ease-out);
-}
 
-.hero__index:hover svg {
-  transform: translateX(3px);
-}
 
-.hero__scroll,
-.hero__index {
+.hero__scroll {
   transition:
     opacity 0.4s var(--ease-out),
     transform 0.4s var(--ease-out),
@@ -397,15 +353,13 @@
     color 0.35s ease;
 }
 
-/* Os atalhos do hero somem assim que a rolagem começa. */
-body.is-scrolled .hero__scroll,
-body.is-scrolled .hero__index {
+/* O atalho de rolagem do hero some assim que a rolagem começa. */
+body.is-scrolled .hero__scroll {
   opacity: 0;
   transform: translateY(-6px);
   pointer-events: none;
 }
 
-/* Disco de vinil atrás do nome */
 
 
 /* ==========================================================================
@@ -744,9 +698,6 @@ body.is-scrolled .hero__index {
 
   /* Entre 761 e 980px o espaço ao lado do player não comporta o atalho:
      ele some e a chamada de rolagem fica sozinha, em uma linha. */
-  .hero__index {
-    display: none;
-  }
 }
 
 @media (max-width: 860px) {
@@ -846,9 +797,6 @@ body.is-scrolled .hero__index {
     justify-content: flex-start;
   }
 
-  .hero__index {
-    display: none;
-  }
 
   .hero__scroll {
     padding-left: 2px;
@@ -955,9 +903,6 @@ body.is-scrolled .hero__index {
     padding-bottom: 160px;
   }
 
-  .hero__index {
-    display: none;
-  }
 }
 
 /* ==========================================================================

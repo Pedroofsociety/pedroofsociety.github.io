@@ -1987,7 +1987,7 @@ html.js .gate.is-active {
 .gate__panel {
   position: relative;
   width: min(92vw, 470px);
-  padding: clamp(28px, 5vw, 44px) clamp(22px, 5vw, 40px);
+  padding: clamp(52px, 8vw, 72px) clamp(22px, 5vw, 40px) clamp(28px, 5vw, 44px);
   border-radius: 28px;
   text-align: center;
   transition: transform 0.8s var(--ease-out), opacity 0.8s ease, filter 0.8s ease;
@@ -2024,20 +2024,7 @@ html.js .gate.is-active {
   -webkit-text-fill-color: transparent;
 }
 
-.gate__desc {
-  max-width: 36ch;
-  margin: 16px auto 0;
-  font-size: 15px;
-  line-height: 1.65;
-  color: #a7adb8;
-}
 
-.gate__desc em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.08em;
-  color: #e6e9ee;
-}
 
 .gate__enter {
   display: inline-flex;
@@ -2096,7 +2083,7 @@ html.js .gate.is-active {
 /* Telas baixas: versão compacta para caber sem rolagem. */
 @media (max-height: 600px) {
   .gate__panel {
-    padding: 20px 22px;
+    padding: 30px 22px 20px;
   }
 
 
@@ -2105,10 +2092,6 @@ html.js .gate.is-active {
     font-size: clamp(44px, 11vh, 64px);
   }
 
-  .gate__desc {
-    margin-top: 10px;
-    font-size: 13.5px;
-  }
 
   .gate__enter {
     margin-top: 18px;
@@ -2122,7 +2105,4 @@ html.js .gate.is-active {
     font-size: 56px;
   }
 
-  .gate__desc {
-    font-size: 14px;
-  }
 }

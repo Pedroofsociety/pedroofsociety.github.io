@@ -13,31 +13,30 @@
   <meta property="og:locale" content="pt_BR">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/base.css?v=8">
-  <link rel="stylesheet" href="css/layout.css?v=8">
-  <link rel="stylesheet" href="css/components.css?v=8">
-  <link rel="stylesheet" href="css/motion.css?v=8">
+  <link rel="stylesheet" href="css/base.css?v=9">
+  <link rel="stylesheet" href="css/layout.css?v=9">
+  <link rel="stylesheet" href="css/components.css?v=9">
+  <link rel="stylesheet" href="css/motion.css?v=9">
   <script>
     document.documentElement.classList.add('js');
     window.setTimeout(function () {
       if (!window.PEDRO || !window.PEDRO.ready) document.documentElement.classList.remove('js');
     }, 4000);
   </script>
-  <script defer src="js/config.js?v=8"></script>
-  <script defer src="js/waveform.js?v=8"></script>
-  <script defer src="js/audio.js?v=8"></script>
-  <script defer src="js/interactions.js?v=8"></script>
-  <script defer src="js/app.js?v=8"></script>
+  <script defer src="js/config.js?v=9"></script>
+  <script defer src="js/waveform.js?v=9"></script>
+  <script defer src="js/audio.js?v=9"></script>
+  <script defer src="js/interactions.js?v=9"></script>
+  <script defer src="js/app.js?v=9"></script>
 </head>
 <body>
   <!-- Tela de entrada: o clique libera o áudio (autoplay) do navegador.
        Sem JavaScript ela nem aparece (.js no <html> controla a exibição). -->
-  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-desc">
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <div class="gate__glow" aria-hidden="true"></div>
     <div class="gate__panel glass">
       <p class="gate__eyebrow">Bem-vindo ao arquivo pessoal de</p>
       <p class="gate__title" id="gate-title">Pedro</p>
-      <p class="gate__desc" id="gate-desc">Ao entrar, <em>Poster Boy</em> começa a tocar.</p>
       <button class="gate__enter" id="gate-enter" type="button">
         <svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true" focusable="false"><path d="M3 2.2v9.6c0 .8.9 1.3 1.6.9l7-4.8c.6-.4.6-1.4 0-1.8l-7-4.8c-.7-.4-1.6.1-1.6.9z" fill="currentColor"/></svg>
         <span>Descobrir</span>
@@ -105,11 +104,6 @@
             <span class="hero__mouse" aria-hidden="true"><i></i></span>
             <span>role para baixo</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
-          </a>
-          <a class="hero__index" href="#sobre">
-            <span class="hero__index-num">01</span>
-            <span class="hero__index-label">Sobre mim</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
       </div>
