@@ -74,6 +74,9 @@
       audio: document.getElementById("poster-boy"),
       player: document.getElementById("player"),
       prompt: document.getElementById("listen-prompt"),
+      gate: document.getElementById("gate"),
+      gateEnter: document.getElementById("gate-enter"),
+      gateSkip: document.getElementById("gate-skip"),
       playerPlay: document.getElementById("player-play"),
       playerSeek: document.getElementById("player-seek"),
       playerCurrent: document.getElementById("player-current"),
@@ -127,7 +130,9 @@
 
     if (!controller) {
       paintUnavailable(els);
-      finishBoot(els, null);
+      var earlyGateState = {};
+      setupGate(null, earlyGateState);
+      finishBoot(els, null, earlyGateState);
       return;
     }
 
@@ -269,7 +274,7 @@
           announce("O som está esperando. Ative a trilha para ouvir " + TRACK.title + ".");
         } else if (state === "error") {
           announce("Não foi possível carregar a música. O restante do site continua disponível.");
-        } else if (state === "playing" && (source === "prompt" || source === "user" || source === "media-session")) {
+        } else if (state === "playing" && (source === "prompt" || source === "user" || source === "media-session" || source === "gate")) {
           announce("Tocando " + TRACK.title + ", de " + TRACK.artist + ".");
         }
       }
@@ -472,11 +477,97 @@
       if (!isDraggingSeek()) paintFromSnapshot(snapshot);
     });
 
+    /* ----------------------------------------------------------------------
+       Tela de entrada (gate de som)
+       Cobre o site até o visitante clicar. O clique é a ativação que os
+       navegadores exigem para liberar áudio: "Entrar e ouvir" começa a
+       trilha com fade; "entrar sem som" apenas abre o site em silêncio.
+       ---------------------------------------------------------------------- */
+    function setupGate(ctrl, state) {
+      var enabled = !(CONFIG.gate && CONFIG.gate.enabled === false);
+      if (!enabled || !els.gate || !els.gateEnter) {
+        state.gateActive = false;
+        return false;
+      }
+
+      state.gateActive = true;
+      var opened = false;
+      var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+      els.gate.classList.add("is-active");
+      els.gate.removeAttribute("aria-hidden");
+      els.root.classList.add("gate-open");
+
+      function focusTitle() {
+        var title = document.getElementById("hero-title");
+        if (!title) return;
+        if (!title.hasAttribute("tabindex")) title.setAttribute("tabindex", "-1");
+        try { title.focus({ preventScroll: true }); } catch (err) { title.focus(); }
+      }
+
+      function openGate(withSound) {
+        if (opened) return;
+        opened = true;
+
+        if (withSound && ctrl) {
+          try { ctrl.play({ source: "gate" }); } catch (err) { recordError("gate", err); }
+        }
+
+        els.gate.classList.add("is-leaving");
+        els.root.classList.remove("gate-open");
+        focusTitle();
+
+        window.setTimeout(function () {
+          els.gate.classList.remove("is-active");
+          els.gate.classList.remove("is-leaving");
+          els.gate.setAttribute("aria-hidden", "true");
+          if ("inert" in els.gate) els.gate.inert = true;
+        }, reduceMotion ? 160 : 680);
+      }
+
+      els.gateEnter.addEventListener("click", function () { openGate(true); });
+      if (els.gateSkip) {
+        els.gateSkip.addEventListener("click", function () { openGate(false); });
+      }
+
+      // Cliques no fundo (fora do painel) também entram com som.
+      els.gate.addEventListener("click", function (event) {
+        if (event.target === els.gate) openGate(true);
+      });
+
+      // O foco fica preso nos dois botões enquanto a tela está aberta.
+      els.gate.addEventListener("keydown", function (event) {
+        if (event.key !== "Tab") return;
+        var items = [els.gateEnter, els.gateSkip].filter(Boolean);
+        if (!items.length) return;
+        var first = items[0];
+        var last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+
+      window.setTimeout(function () {
+        if (opened) return;
+        try { els.gateEnter.focus({ preventScroll: true }); } catch (err) { els.gateEnter.focus(); }
+      }, 60);
+
+      return true;
+    }
+
     /* Estado inicial */
     var initial = controller.snapshot();
     updateStateUI(initial);
     paintFromSnapshot(initial);
     paintVolume(initial);
+
+    /* Tela de entrada: enquanto ela está aberta, o autoplay agendado fica
+       suspenso — quem dispara a música é o clique em "Entrar e ouvir". */
+    setupGate(controller, ui);
 
     finishBoot(els, controller, ui);
   }
@@ -522,7 +613,9 @@
       els.root.classList.add("is-loaded");
       PEDRO.ready = true;
 
-      if (!controller || !ui) return;
+      // Com a tela de entrada ativa, quem dispara o som é o clique do
+      // visitante — nada de autoplay agendado atrás do gate.
+      if (!controller || !ui || ui.gateActive) return;
 
       var delay = typeof AUDIO_CFG.autoplayDelayMs === "number" ? AUDIO_CFG.autoplayDelayMs : 700;
       ui.autoplayTimer = window.setTimeout(function () {

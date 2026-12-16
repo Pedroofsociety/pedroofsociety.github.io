@@ -339,6 +339,57 @@
    Movimento reduzido
    ========================================================================== */
 
+/* ==========================================================================
+   Tela de entrada: o painel sobe e cada elemento entra em cascata
+   ========================================================================== */
+
+@keyframes gateIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes gateSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.js .gate.is-active .gate__panel {
+  animation: gateIn 0.85s var(--ease-out) both;
+}
+
+.js .gate.is-active .gate__eyebrow {
+  animation: gateIn 0.7s 0.1s var(--ease-out) both;
+}
+
+.js .gate.is-active .gate__title {
+  animation: gateIn 0.7s 0.2s var(--ease-out) both;
+}
+
+.js .gate.is-active .gate__desc {
+  animation: gateIn 0.7s 0.32s var(--ease-out) both;
+}
+
+.js .gate.is-active .gate__enter {
+  animation: gateIn 0.7s 0.46s var(--ease-out) both;
+}
+
+.js .gate.is-active .gate__skip {
+  animation: gateIn 0.7s 0.58s var(--ease-out) both;
+}
+
+.js .gate.is-active .gate__foot {
+  animation: gateIn 0.7s 0.66s var(--ease-out) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -424,6 +475,7 @@
   .menubar-wrap,
   .player,
   .listen-prompt,
+  .gate,
   .scroll-progress,
   .ambient,
   .pointer-glow,

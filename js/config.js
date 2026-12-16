@@ -10,6 +10,7 @@ window.PEDRO_CONFIG = Object.freeze({
     defaultVolume: 0.55,
     autoplayDelayMs: 700,
     fadeInMs: 1700,
+    gateFadeInMs: 1500,
     resumeFadeInMs: 850,
     promptFadeInMs: 1000,
     pauseFadeOutMs: 420,
@@ -18,6 +19,13 @@ window.PEDRO_CONFIG = Object.freeze({
     seekStepSeconds: 5,
     volumeStep: 0.05,
     storageKey: "pedro.audio.v1"
+  }),
+
+  /* Tela de entrada: com enabled=true, o site abre com um botão "Entrar e
+     ouvir" — o clique libera o áudio (autoplay) e a música entra com fade.
+     Para desligar a tela e voltar ao autoplay direto, mude para false. */
+  gate: Object.freeze({
+    enabled: true
   }),
 
   motion: Object.freeze({

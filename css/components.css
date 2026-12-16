@@ -2295,3 +2295,278 @@ html[data-audio-state="blocked"] .track-card__cover {
     border-radius: 15px;
   }
 }
+
+/* ==========================================================================
+   Tela de entrada (gate de som)
+   Só aparece com JavaScript (.js no <html>) e enquanto não foi aberta:
+   o clique em "Entrar e ouvir" libera o áudio e dissolve a tela.
+   ========================================================================== */
+
+html.gate-open {
+  overflow: hidden;
+}
+
+.gate {
+  display: none;
+}
+
+html.js .gate.is-active {
+  display: flex;
+}
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(64, 72, 88, 0.3) 0%, rgba(0, 0, 0, 0) 55%),
+    radial-gradient(90% 70% at 50% 112%, rgba(42, 47, 58, 0.38) 0%, rgba(0, 0, 0, 0) 62%),
+    rgba(5, 6, 8, 0.78);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  backdrop-filter: blur(22px) saturate(130%);
+  opacity: 1;
+  transition: opacity 0.65s ease;
+}
+
+.gate.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gate__glow {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(78vmin, 560px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(170, 182, 202, 0.16) 0%, rgba(130, 140, 158, 0.05) 45%, transparent 70%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.gate__panel {
+  position: relative;
+  width: min(92vw, 470px);
+  padding: clamp(28px, 5vw, 44px) clamp(22px, 5vw, 40px);
+  border-radius: 28px;
+  text-align: center;
+  transition: transform 0.65s var(--ease-out), opacity 0.65s ease, filter 0.65s ease;
+}
+
+.gate.is-leaving .gate__panel {
+  transform: translateY(16px) scale(0.965);
+  opacity: 0;
+  filter: blur(3px);
+}
+
+.gate__seal {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 20px;
+}
+
+.gate__seal-ring {
+  width: 100%;
+  height: 100%;
+  animation: gateSpin 26s linear infinite;
+}
+
+.gate__seal-ring text {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 3px;
+  fill: #8b919c;
+  text-transform: uppercase;
+}
+
+.gate__seal-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 44px;
+  line-height: 1;
+  background: linear-gradient(180deg, #ffffff 0%, #d3d8e0 45%, #8f96a1 72%, #e8ebef 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.gate__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9aa1ac;
+}
+
+.gate__title {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(58px, 13vw, 84px);
+  line-height: 1;
+  background: linear-gradient(180deg, #ffffff 0%, #d6dae1 42%, #8f96a1 68%, #e8ebef 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.gate__desc {
+  max-width: 36ch;
+  margin: 16px auto 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #a7adb8;
+}
+
+.gate__desc em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.08em;
+  color: #e6e9ee;
+}
+
+.gate__enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 15px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background:
+    radial-gradient(120% 170% at 20% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(160deg, rgba(52, 57, 66, 0.85) 0%, rgba(17, 19, 23, 0.92) 100%);
+  box-shadow:
+    0 22px 48px -16px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #f2f4f7;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-soft), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.gate__enter:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 28px 56px -16px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 34px -8px rgba(190, 200, 216, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.gate__enter:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.gate__enter:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 3px;
+}
+
+/* As barrinhas do botão dançam mesmo antes do play: é o convite para clicar. */
+.eq--gate {
+  height: 15px;
+  margin-left: 2px;
+}
+
+.eq--gate i {
+  opacity: 0.95;
+  animation-play-state: running;
+}
+
+.gate__skip {
+  display: block;
+  margin: 16px auto 0;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: #8b919c;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.gate__skip:hover {
+  color: #dde1e7;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.gate__skip:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.gate__foot {
+  margin-top: 22px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+/* Telas baixas: versão compacta para caber sem rolagem. */
+@media (max-height: 600px) {
+  .gate__panel {
+    padding: 20px 22px;
+  }
+
+  .gate__seal {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 10px;
+  }
+
+  .gate__seal-mark {
+    font-size: 32px;
+  }
+
+  .gate__title {
+    font-size: clamp(44px, 11vh, 64px);
+  }
+
+  .gate__desc {
+    margin-top: 10px;
+    font-size: 13.5px;
+  }
+
+  .gate__enter {
+    margin-top: 18px;
+    padding: 12px 22px;
+  }
+
+  .gate__foot {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .gate__title {
+    font-size: 56px;
+  }
+
+  .gate__desc {
+    font-size: 14px;
+  }
+}

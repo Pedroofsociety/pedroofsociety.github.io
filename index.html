@@ -30,6 +30,35 @@
   <script defer src="js/app.js"></script>
 </head>
 <body>
+  <!-- Tela de entrada: o clique libera o áudio (autoplay) do navegador.
+       Sem JavaScript ela nem aparece (.js no <html> controla a exibição). -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-desc">
+    <div class="gate__glow" aria-hidden="true"></div>
+    <div class="gate__panel glass">
+      <div class="gate__seal" aria-hidden="true">
+        <svg class="gate__seal-ring" viewBox="0 0 160 160">
+          <defs>
+            <path id="gate-path" d="M80,80 m-59,0 a59,59 0 1,1 118,0 a59,59 0 1,1 -118,0"/>
+          </defs>
+          <text>
+            <textPath href="#gate-path" startOffset="0">PEDRO · ARQUIVO PESSOAL · VOL. 01 · PEDRO · ARQUIVO PESSOAL · VOL. 01 · </textPath>
+          </text>
+        </svg>
+        <span class="gate__seal-mark">P</span>
+      </div>
+      <p class="gate__eyebrow">Bem-vindo ao arquivo pessoal de</p>
+      <p class="gate__title" id="gate-title">Pedro</p>
+      <p class="gate__desc" id="gate-desc">Código, bichos, anime — e uma trilha sonora. Ao entrar, <em>Poster Boy</em> começa a tocar.</p>
+      <button class="gate__enter" id="gate-enter" type="button">
+        <svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true" focusable="false"><path d="M3 2.2v9.6c0 .8.9 1.3 1.6.9l7-4.8c.6-.4.6-1.4 0-1.8l-7-4.8c-.7-.4-1.6.1-1.6.9z" fill="currentColor"/></svg>
+        <span>Entrar e ouvir</span>
+        <span class="eq eq--gate" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button class="gate__skip" id="gate-skip" type="button">entrar sem som</button>
+      <p class="gate__foot">Poster Boy · 2hollis — som ambiente em loop</p>
+    </div>
+  </div>
+
   <a class="skip-link" href="#sobre">Pular para o conteúdo</a>
 
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>

@@ -22,7 +22,7 @@ Qualquer servidor estático serve (`npx serve`, extensão Live Server do VS Code
 
 Dê dois cliques em `index.html`. O site carrega normalmente por `file://` (fontes locais, imagens, animações e áudio funcionam). A busca na faixa também funciona, mas o comportamento de `Range` varia conforme o navegador; se quiser a experiência mais fluida, use a opção 1.
 
-> O áudio só começa sozinho quando o navegador permite autoplay. Se for bloqueado, aparece um convite discreto no topo (**“o som está esperando — ativar trilha”**) e o player também inicia com um clique/toque.
+> Ao abrir, o site mostra uma **tela de entrada** com o botão **“Entrar e ouvir”**: os navegadores exigem um clique/toque antes de liberar áudio, então é esse clique que faz a música começar (com fade-in) quando a tela se dissolve. Há também a opção discreta **“entrar sem som”**. Se essa tela for desativada (`gate.enabled: false` no `js/config.js`), volta o comportamento de tentar autoplay ao carregar — e, se o navegador bloquear, aparece o convite no topo (**“o som está esperando — ativar trilha”**) para iniciar com um clique/toque.
 
 ---
 
@@ -113,13 +113,15 @@ As fontes são declaradas no topo de `css/base.css` e usam os arquivos de `asset
 **Configuração central — `js/config.js`:**
 
 - `track`: título, artista e duração de reserva (`121.26` s).
-- `audio`: volume padrão (`0.55`), atraso do autoplay (`700 ms`), tempos de fade, passo de seek/volume e a chave de `localStorage` (`pedro.audio.v1`).
+- `audio`: volume padrão (`0.55`), atraso do autoplay (`700 ms`), tempos de fade (incluindo `gateFadeInMs`, o fade de entrada pela tela inicial), passo de seek/volume e a chave de `localStorage` (`pedro.audio.v1`).
+- `gate`: liga/desliga a tela de entrada (`enabled: true` por padrão). Com ela desligada, o site volta a tentar autoplay ao carregar.
 - `messages`: textos de status por estado (`idle`, `loading`, `blocked`, `playing`, `pausing`, `paused`, `error`).
 - `motion`: intensidade da reação das letras, tilt dos cartões e olhar dos bichos.
 
 **Como o player se comporta:**
 
-- Ao carregar, tenta tocar sozinho após `autoplayDelayMs`, com fade-in de `fadeInMs` (1700 ms). Se o navegador bloquear (`NotAllowedError`/`SecurityError`), o estado vira `blocked`: o áudio fica em silêncio, o prompt aparece e qualquer clique/toque no prompt, no play do player, no botão do cartão ou na superfície do player/cartão inicia a música com fade de `promptFadeInMs` (1000 ms).
+- **Tela de entrada (gate):** ao abrir, o site aparece coberto pela tela de entrada (`#gate`, `.gate__panel` em `index.html`/`css/components.css`). O botão **“Entrar e ouvir”** (ou um clique no fundo) dissolve a tela, destrava a rolagem e começa a música com fade-in de `gateFadeInMs` (1500 ms) — o clique é a ativação que os navegadores exigem para liberar o áudio. **“Entrar sem som”** abre o site em silêncio (o player continua podendo iniciar a música depois). Enquanto o gate está aberto, o autoplay agendado fica suspenso e a rolagem fica travada (`html.gate-open`); o foco de teclado fica preso nos dois botões. Sem JavaScript, a tela nem aparece.
+- **Sem o gate** (`gate.enabled: false`), ao carregar tenta tocar sozinho após `autoplayDelayMs`, com fade-in de `fadeInMs` (1700 ms). Se o navegador bloquear (`NotAllowedError`/`SecurityError`), o estado vira `blocked`: o áudio fica em silêncio, o prompt aparece e qualquer clique/toque no prompt, no play do player, no botão do cartão ou na superfície do player/cartão inicia a música com fade de `promptFadeInMs` (1000 ms).
 - **Pausar:** fade-out de `420 ms` e só então o áudio pausa de verdade. **Retomar:** fade-in de `850 ms`.
 - **Loop:** perto do fim (últimos `1100 ms`), o volume desce suavemente; ao recomeçar, sobe em `900 ms` sem pausa audível.
 - **Volume e mudo:** alterações durante a reprodução são aplicadas suavemente; o volume escolhido (e o mudo) fica salvo em `localStorage` e é restaurado ao voltar.

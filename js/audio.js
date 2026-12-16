@@ -14,6 +14,7 @@
   var DEFAULTS = {
     defaultVolume: 0.55,
     fadeInMs: 1700,
+    gateFadeInMs: 1500,
     resumeFadeInMs: 850,
     promptFadeInMs: 1000,
     pauseFadeOutMs: 420,
@@ -405,6 +406,7 @@
 
     var fadeMs = this._ms("resumeFadeInMs", SETTINGS.resumeFadeInMs);
     if (source === "autoplay") fadeMs = this._ms("fadeInMs", SETTINGS.fadeInMs);
+    else if (source === "gate") fadeMs = this._ms("gateFadeInMs", SETTINGS.gateFadeInMs);
     else if (source === "prompt") fadeMs = this._ms("promptFadeInMs", SETTINGS.promptFadeInMs);
     else if (source === "user") fadeMs = this._ms("resumeFadeInMs", SETTINGS.resumeFadeInMs);
 
