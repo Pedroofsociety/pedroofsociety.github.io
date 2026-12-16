@@ -13,21 +13,21 @@
   <meta property="og:locale" content="pt_BR">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/layout.css?v=3">
-  <link rel="stylesheet" href="css/components.css?v=3">
-  <link rel="stylesheet" href="css/motion.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=4">
+  <link rel="stylesheet" href="css/layout.css?v=4">
+  <link rel="stylesheet" href="css/components.css?v=4">
+  <link rel="stylesheet" href="css/motion.css?v=4">
   <script>
     document.documentElement.classList.add('js');
     window.setTimeout(function () {
       if (!window.PEDRO || !window.PEDRO.ready) document.documentElement.classList.remove('js');
     }, 4000);
   </script>
-  <script defer src="js/config.js?v=3"></script>
-  <script defer src="js/waveform.js?v=3"></script>
-  <script defer src="js/audio.js?v=3"></script>
-  <script defer src="js/interactions.js?v=3"></script>
-  <script defer src="js/app.js?v=3"></script>
+  <script defer src="js/config.js?v=4"></script>
+  <script defer src="js/waveform.js?v=4"></script>
+  <script defer src="js/audio.js?v=4"></script>
+  <script defer src="js/interactions.js?v=4"></script>
+  <script defer src="js/app.js?v=4"></script>
 </head>
 <body>
   <!-- Tela de entrada: o clique libera o áudio (autoplay) do navegador.
@@ -213,7 +213,7 @@
             <span class="eyebrow" data-reveal><span class="eyebrow__num">02</span>Coordenadas</span>
             <h2 class="section-title" id="gostos-title" data-reveal style="--delay:80ms">Algumas coisas que <em>me definem.</em></h2>
           </div>
-          <p class="section-lead" data-reveal style="--delay:160ms">Linguagens, bichos e o favorito declarado — sem ordem de importância.</p>
+          <p class="section-lead" data-reveal style="--delay:160ms">Linguagens e bichos — sem ordem de importância.</p>
         </header>
 
         <div class="bento">
@@ -328,71 +328,6 @@
             </button>
           </article>
 
-          <!-- Anime -->
-          <article class="glass card tilt anime-card" data-reveal style="--delay:240ms; --tilt: 1.4">
-            <div class="anime__art" aria-hidden="true">
-              <div class="anime__moon"></div>
-              <div class="anime__haze"></div>
-              <svg class="anime__city" viewBox="0 0 760 360" preserveAspectRatio="xMaxYMax meet">
-                <defs>
-                  <linearGradient id="city-a" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#aab0ba" stop-opacity="0.34"/>
-                    <stop offset="1" stop-color="#0b0c0e" stop-opacity="0.96"/>
-                  </linearGradient>
-                  <linearGradient id="city-b" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#6e7480" stop-opacity="0.38"/>
-                    <stop offset="1" stop-color="#08090b" stop-opacity="0.98"/>
-                  </linearGradient>
-                  <pattern id="city-windows" width="14" height="18" patternUnits="userSpaceOnUse">
-                    <rect x="3" y="4" width="3" height="5" fill="#ffffff" fill-opacity="0.26"/>
-                    <rect x="9" y="11" width="2" height="4" fill="#ffffff" fill-opacity="0.14"/>
-                  </pattern>
-                </defs>
-                <g fill="url(#city-b)">
-                  <rect x="352" y="228" width="34" height="132"/>
-                  <rect x="394" y="184" width="42" height="176"/>
-                  <rect x="444" y="238" width="30" height="122"/>
-                  <rect x="482" y="150" width="48" height="210"/>
-                  <rect x="538" y="206" width="34" height="154"/>
-                  <rect x="580" y="118" width="46" height="242"/>
-                  <rect x="634" y="196" width="32" height="164"/>
-                  <rect x="674" y="146" width="52" height="214"/>
-                  <rect x="732" y="216" width="34" height="144"/>
-                </g>
-                <g fill="url(#city-a)">
-                  <rect x="380" y="262" width="34" height="98"/>
-                  <rect x="510" y="230" width="38" height="130"/>
-                  <rect x="606" y="202" width="36" height="158"/>
-                  <rect x="700" y="240" width="44" height="120"/>
-                </g>
-                <g fill="url(#city-windows)" opacity="0.9">
-                  <rect x="484" y="156" width="44" height="170"/>
-                  <rect x="582" y="124" width="42" height="200"/>
-                  <rect x="676" y="152" width="48" height="170"/>
-                </g>
-                <g stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.2" fill="none">
-                  <path d="M508 150V76M500 92h16M606 118V52M598 68h16M702 146V88"/>
-                  <circle cx="508" cy="74" r="2" fill="#ffffff" fill-opacity="0.5" stroke="none"/>
-                  <circle cx="606" cy="50" r="2" fill="#ffffff" fill-opacity="0.45" stroke="none"/>
-                </g>
-                <g stroke="#ffffff" stroke-opacity="0.07" stroke-width="1">
-                  <path d="M352 228h408M394 184h42M482 150h48M580 118h46M674 146h52"/>
-                </g>
-              </svg>
-              <div class="anime__scan"></div>
-            </div>
-
-            <span class="anime__pill glass">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 14.6 9l6 .9-4.3 4.2 1 6-5.3-2.8L6.7 20l1-6L3.4 9.9l6-.9L12 3.6Z"/></svg>
-              favorito
-            </span>
-
-            <div class="anime__copy">
-              <span class="eyebrow eyebrow--plain">Anime favorito</span>
-              <h3 class="anime__title"><span class="anime__prefix">Cyberpunk:</span> <span class="anime__name">Edgerunners</span></h3>
-              <p>Meu favorito. Daqueles que continuam na cabeça muito depois dos créditos.</p>
-            </div>
-          </article>
         </div>
       </div>
     </section>

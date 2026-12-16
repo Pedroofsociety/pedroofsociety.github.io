@@ -13,7 +13,7 @@
 }
 
 .js.is-loaded .menubar {
-  animation: menuBarIn 1s var(--ease-out) 120ms both;
+  animation: menuBarIn 1.15s var(--ease-out) 120ms both;
 }
 
 .js .player {
@@ -22,7 +22,7 @@
 }
 
 .js.is-loaded .player {
-  animation: playerIn 1s var(--ease-out) 700ms both;
+  animation: playerIn 1.15s var(--ease-out) 700ms both;
 }
 
 .js .hero__meta {
@@ -30,7 +30,7 @@
 }
 
 .js.is-loaded .hero__meta {
-  animation: fadeUp 0.9s var(--ease-out) 220ms both;
+  animation: fadeUp 1.05s var(--ease-out) 220ms both;
 }
 
 .js .hero__disc .vinyl {
@@ -38,7 +38,7 @@
 }
 
 .js.is-loaded .hero__disc .vinyl {
-  animation: discIn 1.5s var(--ease-out) 260ms both;
+  animation: discIn 1.8s var(--ease-out) 260ms both;
 }
 
 .js .hero__disc .hero__halo {
@@ -46,7 +46,7 @@
 }
 
 .js.is-loaded .hero__disc .hero__halo {
-  animation: haloIn 1.9s var(--ease-out) 120ms both;
+  animation: haloIn 2.2s var(--ease-out) 120ms both;
 }
 
 .js .hero__disc .hero__sticker {
@@ -54,18 +54,18 @@
 }
 
 .js.is-loaded .hero__disc .hero__sticker {
-  animation: stickerIn 0.95s var(--ease-out) 1120ms both;
+  animation: stickerIn 1.1s var(--ease-out) 1120ms both;
 }
 
 .js .letter__reveal {
   opacity: 0;
-  filter: blur(16px);
-  transform: translate3d(0, 112%, 0) rotate(5deg) scale(0.97);
+  filter: blur(20px);
+  transform: translate3d(0, 112%, 0) rotate(4deg) scale(0.97);
 }
 
 .js.is-loaded .letter__reveal {
-  animation: letterRise 1.35s var(--ease-out) both;
-  animation-delay: calc(260ms + var(--i, 0) * 78ms);
+  animation: letterRise 1.55s var(--ease-out) both;
+  animation-delay: calc(260ms + var(--i, 0) * 95ms);
 }
 
 .js .hero__tagline {
@@ -73,7 +73,7 @@
 }
 
 .js.is-loaded .hero__tagline {
-  animation: fadeUp 1.05s var(--ease-out) 760ms both;
+  animation: fadeUp 1.2s var(--ease-out) 820ms both;
 }
 
 .js .hero__bottom {
@@ -81,7 +81,7 @@
 }
 
 .js.is-loaded .hero__bottom {
-  animation: fadeUp 1.05s var(--ease-out) 960ms both;
+  animation: fadeUp 1.2s var(--ease-out) 1040ms both;
 }
 
 /* ==========================================================================
@@ -90,13 +90,13 @@
 
 .js [data-reveal] {
   opacity: 0;
-  --reveal-y: 28px;
-  filter: blur(7px);
+  --reveal-y: 34px;
+  filter: blur(9px);
   transform: translate3d(0, var(--reveal-y), 0);
   transition:
-    opacity 0.9s var(--ease-out) var(--delay, 0ms),
-    transform 1s var(--ease-out) var(--delay, 0ms),
-    filter 0.9s var(--ease-out) var(--delay, 0ms),
+    opacity 1.15s var(--ease-out) var(--delay, 0ms),
+    transform 1.25s var(--ease-out) var(--delay, 0ms),
+    filter 1.15s var(--ease-out) var(--delay, 0ms),
     border-color 0.4s ease,
     box-shadow 0.5s ease;
 }
@@ -116,7 +116,7 @@
 .js .card.tilt[data-reveal] {
   transform:
     perspective(1100px)
-    translate3d(0, var(--reveal-y, 28px), 0)
+    translate3d(0, var(--reveal-y, 34px), 0)
     rotateX(var(--tilt-rx, 0deg))
     rotateY(var(--tilt-ry, 0deg));
   will-change: transform;
@@ -544,7 +544,6 @@
   .letter__inner,
   .section-title em,
   .about-hello em,
-  .anime__name,
   .card__title em,
   .about-sign,
   .seal__p {

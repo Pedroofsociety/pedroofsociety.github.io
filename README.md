@@ -36,7 +36,7 @@ pedro/
 ├── css/
 │   ├── base.css                @font-face locais, tokens (:root), reset, tipografia, ambiente
 │   ├── layout.css              Estrutura das seções, grades, rodapé e pontos de quebra responsivos
-│   ├── components.css          Componentes: menubar, hero, cards, abas, bichos, anime, trilha, player, prompt, menu mobile
+│   ├── components.css          Componentes: menubar, hero, cards, abas, bichos, trilha, player, prompt, menu mobile
 │   └── motion.css              Entradas, revelações ao rolar, tilt, parallax, prefers-reduced-motion
 ├── js/
 │   ├── config.js               Configuração central (faixa, tempos do áudio, movimento, mensagens)
@@ -57,10 +57,9 @@ pedro/
 
 1. **Hero (`#inicio`)** — palavra **PEDRO** gigante em prata/cromo com entrada animada letra a letra, disco de vinil girando ao fundo, orbes de luz, textura de grão e brilho que segue o ponteiro. As letras reagem à proximidade do cursor e o disco faz uma paralaxe suave.
 2. **Sobre (`#sobre`)** — uma janela de vidro estilo macOS (`sobre-mim.txt`) com os três parágrafos de apresentação, selo giratório com a letra “P” e assinatura.
-3. **Gostos (`#gostos`)** — grade bento com três cartões:
+3. **Gostos (`#gostos`)** — grade bento com dois cartões:
    - **Linguagens** — abas acessíveis Python / C++ / Luau (Luau é a padrão), com trecho de código, “selo” e indicador deslizante.
    - **Companhia** — cachorro e gato em SVG cujas pupilas seguem o ponteiro; clicar faz carinho e solta corações.
-   - **Anime** — cena em preto e branco com lua cromada, skyline e o título *Edgerunners*.
 4. **Trilha (`#trilha`)** — cartão “tocando agora” com capa, botão de ouvir/continuar, forma de onda interativa (128 barras) sincronizada com a música e tempo atual / duração.
 5. **Rodapé (`#fim`)** — marca, frase de fechamento, **PEDRO** gigante recortado, créditos e botão de voltar ao topo.
 6. **Player flutuante** — canto inferior direito no desktop, largura total no mobile: play/pause, nome e artista, barra de progresso clicável/arrastável, tempos, mudo, volume e selo de loop.
@@ -106,7 +105,6 @@ As fontes são declaradas no topo de `css/base.css` e usam os arquivos de `asset
 
 - **Abas de linguagens:** cada aba é um `<button role="tab">` com `id`, `aria-controls`, `data-lang`, `data-file` e o texto do “selo” em `data-badge` (atributo do próprio botão). O painel correspondente é `<div role="tabpanel" id="panel-…" hidden>` com um bloco `.code`. Para adicionar uma linguagem, duplique um botão e seu painel, aponte `aria-controls`/`aria-labelledby` e inclua o id da nova aba na lista `ORDER` em `js/interactions.js` (função das abas). O indicador deslizante se ajusta sozinho.
 - **Bichos:** os desenhos estão em SVG inline no cartão `.pets-card` (`#pets`). As pupilas usam as classes `.eye--dog` / `.eye--cat` e a posição é controlada por `--ex` / `--ey`. Clicar em `#pets` dispara o carinho e cria 7 corações em `#pets-hearts` (removidos depois).
-- **Anime:** arte em SVG/CSS dentro de `.anime-card`; o título “Edgerunners” é texto estilizado.
 
 ### Trilha, player e áudio
 

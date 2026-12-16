@@ -119,3 +119,12 @@ Depois da publicação no GitHub Pages (https://pedroofsociety.github.io/), foi 
 - Política de autoplay restritiva: o clique do gate libera a música mesmo com autoplay proibido.
 
 Resultado: **17/17** verificações locais + reconferência ao vivo no endereço publicado (clique → `playing`, fade até `0.55`, zero requisições externas e zero erros). Com `gate.enabled: false` em `js/config.js`, volta o comportamento anterior (autoplay ao carregar, com o prompt como reserva).
+
+## Atualização — remoção do cartão de anime, rolagem suave e fluidez
+
+A pedido do autor: o cartão de anime (Edgerunners) foi removido da seção Gostos (HTML e CSS); o texto de apresentação no Sobre continua mencionando o anime, como enviado originalmente. Na mesma rodada:
+
+- **Rolagem suave por roda:** com mouse/trackpad, o `wheel` é interpolado com lerp (`wheelLerp`, padrão `0.16`) sobre o scroll real da página — gradual e constante, sem trocar o scroll nativo por transformações. Teclado, âncoras e barra de rolagem cancelam e ressincronizam normalmente; não atua em telas de toque, com `prefers-reduced-motion`, com o gate aberto ou com o menu mobile aberto. Desligável com `smoothWheel: false` em `js/config.js`. `overscroll-behavior-y: none` evita o bounce no fim da página.
+- **Fluidez geral:** entradas da página e revelações ao rolar um pouco mais longas e suaves (letras do hero com cascata maior, revelações com mais deslocamento e blur), paralaxe do disco mais lenta (`0.8s`), tilt dos cartões mais macio (`cardTiltLerp` `0.09`) e saída do gate em `0.8s`.
+
+Verificado localmente **11/11** (cartão ausente, grade com 2 cartões nos dois layouts, roda gradual até o alvo, Home/âncoras exatos, reduced motion e mobile sem overflow, zero erros) + suíte do gate reexecutada: **17/17**. Reconferência ao vivo após o deploy.

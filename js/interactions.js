@@ -312,6 +312,92 @@
     }
 
     /* ----------------------------------------------------------------------
+       Rolagem suave pela roda do mouse
+       Intercepta o wheel e interpola a posição real da página com lerp via
+       requestAnimationFrame, acumulando o alvo — rolagem "amanteigada" sem
+       trocar o scroll nativo por transformações: âncoras, teclado e os
+       observadores continuam enxergando o scrollTop de verdade. Não atua em
+       telas de toque, com prefers-reduced-motion, com o gate aberto nem com
+       o menu mobile aberto; rolagem por teclado/âncora cancela a animação.
+       ---------------------------------------------------------------------- */
+    function initSmoothWheel() {
+      if (MOTION.smoothWheel === false) return;
+      if (!isFinePointer() || prefersReduced()) return;
+
+      var cfgLerp = typeof MOTION.wheelLerp === "number" ? MOTION.wheelLerp : 0.16;
+      var lerp = clamp(cfgLerp, 0.05, 0.5);
+      var target = window.scrollY;
+      var raf = null;
+
+      function maxScroll() {
+        return Math.max(0, docEl.scrollHeight - window.innerHeight);
+      }
+
+      function restoreBehavior() {
+        docEl.style.scrollBehavior = "";
+      }
+
+      function stop() {
+        if (raf != null) window.cancelAnimationFrame(raf);
+        raf = null;
+        restoreBehavior();
+        target = window.scrollY;
+      }
+
+      function step() {
+        raf = null;
+        var diff = target - window.scrollY;
+        if (Math.abs(diff) < 0.5) {
+          window.scrollTo(0, target);
+          restoreBehavior();
+          return;
+        }
+        window.scrollTo(0, window.scrollY + diff * lerp);
+        raf = window.requestAnimationFrame(step);
+      }
+
+      function kick() {
+        // Durante a animação o scrollTo precisa ser imediato: sem isso, o
+        // scroll-behavior: smooth do CSS briga com a interpolação.
+        docEl.style.scrollBehavior = "auto";
+        if (raf == null) raf = window.requestAnimationFrame(step);
+      }
+
+      window.addEventListener("wheel", function (event) {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+        if (docEl.classList.contains("gate-open")) return;
+        if (document.querySelector(".menu-dialog[open]")) return;
+        var t = event.target;
+        if (t && typeof t.closest === "function" && t.closest(".menu-dialog, textarea, input, select, [data-scrollable]")) return;
+
+        event.preventDefault();
+        var d = event.deltaY;
+        if (event.deltaMode === 1) d *= 33;
+        else if (event.deltaMode === 2) d *= window.innerHeight;
+        d = clamp(d, -1600, 1600);
+        target = clamp((raf != null ? target : window.scrollY) + d, 0, maxScroll());
+        kick();
+      }, { passive: false });
+
+      window.addEventListener("keydown", function (event) {
+        if (raf == null) return;
+        if (["PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown", " "].indexOf(event.key) >= 0) stop();
+      });
+      document.addEventListener("click", function (event) {
+        if (raf == null) return;
+        var link = event.target && typeof event.target.closest === "function" ? event.target.closest('a[href^="#"]') : null;
+        if (link) stop();
+      }, true);
+      window.addEventListener("resize", function () {
+        if (raf == null) target = window.scrollY;
+        else target = clamp(target, 0, maxScroll());
+      }, { passive: true });
+    }
+
+    initSmoothWheel();
+
+    /* ----------------------------------------------------------------------
        Menu mobile (<dialog>)
        ---------------------------------------------------------------------- */
 
@@ -585,7 +671,7 @@
 
     tiltCards.forEach(function (card) {
       var maxTilt = parseFloat(card.style.getPropertyValue("--tilt")) || 2.2;
-      var lerp = motionValue("cardTiltLerp", 0.14);
+      var lerp = motionValue("cardTiltLerp", 0.09);
       var active = false;
       var raf = null;
       var state = { x: 0, y: 0, nx: 0, ny: 0, mx: 50, my: 40, tx: 0, ty: 0, tnx: 0, tny: 0, tmx: 50, tmy: 40 };

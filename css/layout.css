@@ -444,7 +444,7 @@ body.is-scrolled .hero__index {
   transform:
     translate3d(calc(-50% + var(--px, 0) * 20px), calc(-50% + var(--py, 0) * 16px + var(--sy, 0) * 0.16px), 0)
     rotate(calc(var(--sy, 0) * 0.012deg));
-  transition: transform 0.45s var(--ease-soft);
+  transition: transform 0.8s var(--ease-soft);
   will-change: transform;
 }
 
@@ -688,10 +688,6 @@ body.is-scrolled .hero__index {
   grid-column: span 5;
 }
 
-.anime-card {
-  grid-column: span 12;
-}
-
 /* ==========================================================================
    Rodapé
    ========================================================================== */
@@ -803,8 +799,7 @@ body.is-scrolled .hero__index {
 
 @media (max-width: 980px) {
   .lang-card,
-  .pets-card,
-  .anime-card {
+  .pets-card {
     grid-column: span 12;
   }
 

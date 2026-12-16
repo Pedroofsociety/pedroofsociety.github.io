@@ -33,8 +33,10 @@ window.PEDRO_CONFIG = Object.freeze({
     tiltMaxPx: 12,
     tiltLiftPx: 7,
     tiltRotateDeg: 1.5,
-    cardTiltLerp: 0.14,
-    petLookRange: 3.2
+    cardTiltLerp: 0.09,
+    petLookRange: 3.2,
+    smoothWheel: true,
+    wheelLerp: 0.16
   }),
 
   messages: Object.freeze({

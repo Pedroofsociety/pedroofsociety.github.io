@@ -521,7 +521,7 @@
           els.gate.classList.remove("is-leaving");
           els.gate.setAttribute("aria-hidden", "true");
           if ("inert" in els.gate) els.gate.inert = true;
-        }, reduceMotion ? 160 : 680);
+        }, reduceMotion ? 160 : 820);
       }
 
       els.gateEnter.addEventListener("click", function () { openGate(); });

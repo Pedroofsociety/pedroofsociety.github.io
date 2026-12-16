@@ -1,6 +1,6 @@
 /* ==========================================================================
    PEDRO — components.css
-   Vidro, navegação, player, cartões, editor, bichos, anime e diálogo mobile.
+   Vidro, navegação, player, cartões, editor, bichos e diálogo mobile.
    ========================================================================== */
 
 /* ==========================================================================
@@ -1413,180 +1413,6 @@ html[data-audio-state="playing"] .eq--player {
 }
 
 /* ==========================================================================
-   Cartão de anime
-   ========================================================================== */
-
-.anime-card {
-  justify-content: flex-end;
-  min-height: clamp(340px, 40vw, 460px);
-  padding: clamp(24px, 3.2vw, 42px);
-  isolation: isolate;
-  background: #0a0b0e;
-}
-
-.anime__art {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  background:
-    radial-gradient(90% 110% at 76% 22%, rgba(150, 160, 176, 0.18) 0%, rgba(90, 98, 112, 0.05) 42%, rgba(0, 0, 0, 0) 68%),
-    linear-gradient(180deg, #12141a 0%, #0b0d11 52%, #07080a 100%);
-}
-
-.anime__moon {
-  position: absolute;
-  top: 11%;
-  right: 7%;
-  width: clamp(190px, 30vw, 350px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 24%),
-    radial-gradient(circle at 62% 66%, rgba(20, 23, 28, 0.28) 0%, rgba(20, 23, 28, 0) 34%),
-    radial-gradient(circle at 38% 34%, #f4f5f7 0%, #ced3da 22%, #9299a3 44%, #4c515a 68%, #1a1d22 88%, #0e1013 100%);
-  box-shadow:
-    0 0 90px rgba(207, 216, 230, 0.2),
-    0 0 220px rgba(170, 182, 202, 0.12),
-    inset -34px -26px 60px rgba(0, 0, 0, 0.55),
-    inset 12px 10px 20px rgba(255, 255, 255, 0.16);
-  transform: translate3d(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 8px), 0);
-  transition: transform 0.7s var(--ease-out);
-}
-
-.anime__moon::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 64% 38%, rgba(35, 39, 45, 0.26) 0 5%, rgba(35, 39, 45, 0) 6%),
-    radial-gradient(circle at 48% 58%, rgba(35, 39, 45, 0.22) 0 7%, rgba(35, 39, 45, 0) 8%),
-    radial-gradient(circle at 70% 68%, rgba(35, 39, 45, 0.2) 0 4%, rgba(35, 39, 45, 0) 5%),
-    radial-gradient(circle at 28% 66%, rgba(35, 39, 45, 0.16) 0 5%, rgba(35, 39, 45, 0) 6%);
-  opacity: 0.8;
-}
-
-.anime__haze {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(90deg, rgba(7, 8, 10, 0.92) 0%, rgba(7, 8, 10, 0.7) 34%, rgba(7, 8, 10, 0.16) 62%, rgba(7, 8, 10, 0.1) 100%),
-    linear-gradient(0deg, rgba(6, 7, 9, 0.9) 0%, rgba(6, 7, 9, 0.24) 34%, rgba(6, 7, 9, 0) 58%),
-    linear-gradient(180deg, rgba(6, 7, 9, 0.52) 0%, rgba(6, 7, 9, 0) 26%);
-}
-
-.anime__city {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  opacity: 0.92;
-  transform: translate3d(calc(var(--px, 0) * -7px), calc(var(--py, 0) * -4px), 0);
-  transition: transform 0.8s var(--ease-out);
-}
-
-.anime__scan {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, rgba(255, 255, 255, 0) 1px 4px);
-  opacity: 0.55;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 60%, #000 100%);
-  mask-image: linear-gradient(90deg, transparent 18%, #000 60%, #000 100%);
-}
-
-.anime__pill {
-  position: absolute;
-  top: clamp(20px, 3vw, 32px);
-  right: clamp(20px, 3vw, 32px);
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: rgba(13, 15, 19, 0.52);
-  border-color: rgba(255, 255, 255, 0.13);
-  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.13);
-  color: #eceef1;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.15em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.anime__pill svg {
-  width: 11px;
-  height: 11px;
-  fill: currentColor;
-  stroke: none;
-}
-
-.anime__copy {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  max-width: min(62%, 680px);
-  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.65);
-}
-
-.anime__copy .eyebrow {
-  color: #bfc4cc;
-}
-
-.anime__title {
-  display: flex;
-  flex-direction: column;
-  gap: 0.16em;
-  margin-top: 2px;
-}
-
-.anime__prefix {
-  color: #a7adb7;
-  font-family: var(--font-mono);
-  font-size: clamp(0.62rem, 0.95vw, 0.78rem);
-  font-weight: 500;
-  letter-spacing: 0.26em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.anime__name {
-  display: inline-block;
-  padding-right: 0.09em;
-  padding-bottom: 0.06em;
-  background: linear-gradient(180deg, #ffffff 0%, #eef0f3 22%, #b7bdc6 48%, #f4f5f7 56%, #8e949e 82%, #d6dae0 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  font-family: var(--font-serif);
-  font-size: clamp(3.3rem, 8vw, 6.9rem);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.022em;
-  line-height: 0.82;
-}
-
-.anime__copy p {
-  max-width: 42ch;
-  margin-top: 2px;
-  color: #aeb4bd;
-  font-size: clamp(13px, 1.1vw, 14.5px);
-  line-height: 1.65;
-  text-wrap: pretty;
-}
-
-/* ==========================================================================
    Cartão da trilha
    ========================================================================== */
 
@@ -2089,10 +1915,6 @@ html[data-audio-state="playing"] .eq--track i {
     top: 14%;
     left: 80%;
   }
-
-  .anime__copy {
-    max-width: min(68%, 620px);
-  }
 }
 
 @media (max-width: 760px) {
@@ -2161,46 +1983,6 @@ html[data-audio-state="playing"] .eq--track i {
 
   .pets__scene {
     max-width: 390px;
-  }
-
-  .anime-card {
-    min-height: clamp(330px, 96vw, 430px);
-    padding: 24px 20px;
-  }
-
-  .anime__moon {
-    top: 9%;
-    right: -6%;
-    width: clamp(190px, 62vw, 290px);
-    opacity: 0.92;
-  }
-
-  .anime__city {
-    opacity: 0.72;
-  }
-
-  .anime__haze {
-    background:
-      linear-gradient(0deg, rgba(6, 7, 9, 0.95) 0%, rgba(6, 7, 9, 0.62) 42%, rgba(6, 7, 9, 0.06) 76%),
-      linear-gradient(90deg, rgba(7, 8, 10, 0.72) 0%, rgba(7, 8, 10, 0.12) 68%, rgba(7, 8, 10, 0) 100%);
-  }
-
-  .anime__scan {
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 40%, #000 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 40%, #000 100%);
-  }
-
-  .anime__copy {
-    max-width: 100%;
-  }
-
-  .anime__name {
-    font-size: clamp(3.1rem, 14.4vw, 5.2rem);
-  }
-
-  .anime__pill {
-    top: 18px;
-    right: 18px;
   }
 
   .track-card__body {
@@ -2311,17 +2093,6 @@ html[data-audio-state="playing"] .eq--track i {
     letter-spacing: 0.08em;
   }
 
-  .anime__pill {
-    top: 16px;
-    right: 16px;
-    padding: 6px 10px;
-    font-size: 8px;
-  }
-
-  .anime__copy p {
-    font-size: 13px;
-  }
-
   .track-card__foot {
     flex-direction: column;
     align-items: flex-start;
@@ -2380,7 +2151,7 @@ html.js .gate.is-active {
   -webkit-backdrop-filter: blur(22px) saturate(130%);
   backdrop-filter: blur(22px) saturate(130%);
   opacity: 1;
-  transition: opacity 0.65s ease;
+  transition: opacity 0.8s ease;
 }
 
 .gate.is-leaving {
@@ -2407,7 +2178,7 @@ html.js .gate.is-active {
   padding: clamp(28px, 5vw, 44px) clamp(22px, 5vw, 40px);
   border-radius: 28px;
   text-align: center;
-  transition: transform 0.65s var(--ease-out), opacity 0.65s ease, filter 0.65s ease;
+  transition: transform 0.8s var(--ease-out), opacity 0.8s ease, filter 0.8s ease;
 }
 
 .gate.is-leaving .gate__panel {
